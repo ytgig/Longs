@@ -6,3 +6,9 @@ out/
 *.mp3
 *.m4a
 refs/
+*.png
+*.jpg
+projects/**/bg/
+projects/**/standin/
+projects/**/voice/*.wav
+__pycache__/
