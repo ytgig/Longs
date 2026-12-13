@@ -16,4 +16,4 @@ Video: 34 s = the excerpt + a 4 s injury-style sample (#3 hitting the ridge). Sc
 | 24.18–29.0 | helicopter climb | realistic cut-out helicopter climbing over the peaks; close on the pilot (wingsuit, helmet) sitting in the door, grin on "Alps" |
 | 29.7–34.0 | injury sample | wingsuit flight toward the ridge (grin → shock → fear), impact: 2 white frames, squash, burst, shock lines, flat dark-red splat, meter shake, slide down, black, aftermath with the smear and a torn wingsuit scrap flapping |
 
-Plates: 7 generated in Higgsfield (job ids in the session); v1 rendered with stand-ins because the download domain was blocked.
+Plates: 7 generated in Higgsfield. v1 was rendered with stand-ins because the download domain was blocked; v2 (2026-12-13) uses the real plates the user attached by hand (6 of 7 — the ridge plate didn't upload, so the injury sample uses a crop of the high-peaks plate, `RIDGE` in the scene). Shots were re-fitted to the real layouts: stadium cabin floor at y≈1000, podium top step centre (958, 752), the racer's line from the far end of the curve (1060, 548), helicopter door sill at (0.585, 0.68) of the cut-out.
