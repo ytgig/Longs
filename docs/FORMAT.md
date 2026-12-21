@@ -4,6 +4,7 @@ The full working rules live in `skill/SKILL.md`; this page is the short version.
 
 ## What a video is
 - 16:9, 1920x1080, ~6 min, a ranked list of 3 true stories (worst last), told by one narrator voice.
+- We say "incidents", never "deaths" (title, hook, host). The hook names what hit them or what they went through, never that they died.
 - Order inside a video: a hook that names the injuries in the first seconds → entry #3 → #2 → a short sincere aside ("don't look up the real footage") → #1 → outro with a takeaway and our sign-off ("stay in one piece").
 - Delivery is copied from the reference ranking video (devices, not sentences): see `skill/SKILL.md` → Script.
 - Every fact is researched and sourced before the script; nothing from a reference video is reused unverified.

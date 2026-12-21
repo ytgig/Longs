@@ -1,12 +1,12 @@
-# The Most Painful Mountain Sports Deaths Ever — script v3 for publication (2026-12-21)
+# The Most Painful Mountain Sports Incidents Ever — script v3.1 for publication (2026-12-21)
 
-Horizontal 16:9, three entries, worst last. **1215 words** ≈ 5.8 min of speech at the Young Jamal pace (3.52 words/s), about **6.5 min** with the pauses kept.
+Horizontal 16:9, three entries, worst last. **1195 words** ≈ 5.7 min of speech at the Young Jamal pace (3.52 words/s), about **6.5 min** with the pauses kept.
 
 **How every entry is built (user rule, 2026-12-21, for all scripts):** a short "normal" — how good they were and how ordinary this was for them → "But this time…" → BAM → the injuries in detail: what hit what, what happened to the body, what was left, how it ended. The time before the injury is short; the injury is the longest part. Never "he died of multiple injuries": the injuries are described as they are on record, and if the record has no details, the script says so instead of inventing them.
 Delivery devices kept from the reference: incident name read as the title, "But then / But this time", "Like…", "Here's what that means", "The worst part", the "don't look up the real footage" aside before #1, a pop-culture aside, the "Once again…" recap, the outro moral and our sign-off ("stay in one piece").
-Hook: the first three lines name the three injuries.
+Hook (user's own wording, 2026-12-21): one line per entry with what hit them or what they went through — never that they died — then "Welcome to the most painful incidents in mountain sports." We always say **incidents**, never "deaths" (the reference channel says deaths; this is our difference).
 
-Title options: "The Most Painful Mountain Sports Deaths Ever" / "The Most Painful Deaths in Mountain Sports".
+Title options: "The Most Painful Mountain Sports Incidents Ever" / "The Most Painful Incidents in Mountain Sports".
 
 ## Structure and the volcano meter
 | Part | What | Volcano (top-left) |
@@ -35,7 +35,7 @@ Title options: "The Most Painful Mountain Sports Deaths Ever" / "The Most Painfu
 ## Script (voice parts = scene boundaries)
 
 ### Part 1 — Hook
-This man hit a mountain at a hundred and twenty-five miles an hour, and his body was so destroyed, they needed DNA to know who he was. This world champion was thrown down almost a kilometre of rock cliffs inside an avalanche. And this twenty-year-old's own safety net split his pelvis apart and nearly tore his leg off. These are the most painful deaths in mountain sports. And trust me, they only get worse.
+This man hit a mountain at a hundred and twenty-five miles an hour. This world champion was thrown down almost a kilometre of rock cliffs inside an avalanche. And this twenty-year-old's own safety net split his pelvis apart. Welcome to the most painful incidents in mountain sports. And trust me, they only get worse.
 
 *Visual:* Three 2-3 s flashes, one per line, each cut ONE FRAME BEFORE the injury (ad-safe first seconds): wingsuit pilot rushing at a rock face; snowboarder thrown toward a cliff band in a white cloud; racer's ski tip locking in the orange mesh. Host on paper for the last two lines. Volcano asleep, one heavy rumble on "only get worse".
 
@@ -86,7 +86,7 @@ Once again. A ski stuck in a net. A pelvis split apart. Torn blood vessels. A le
 
 ## ElevenLabs v4 version (same words, tags only)
 ```
-[intense] This man hit a mountain at a hundred and twenty-five miles an hour, and his body was so destroyed, they needed DNA to know who he was. [grim] This world champion was thrown down almost a kilometre of rock cliffs inside an avalanche. [ominous] And this twenty-year-old's own safety net split his pelvis apart and nearly tore his leg off. [serious] These are the most painful deaths in mountain sports. [deadpan] And trust me, they only get worse.
+[intense] This man hit a mountain at a hundred and twenty-five miles an hour. [grim] This world champion was thrown down almost a kilometre of rock cliffs inside an avalanche. [ominous] And this twenty-year-old's own safety net split his pelvis apart. [serious] Welcome to the most painful incidents in mountain sports. [deadpan] And trust me, they only get worse.
 
 [dramatic] The Bond Incident. [confident] Mark Sutton was one of the best wingsuit pilots in the world. He's the guy who jumped out of a helicopter over the London 2012 Olympics dressed as James Bond, right next to a stuntman dressed as the Queen. A year before this, he jumped off the top of the Eiger and glided for minutes before landing with his friends in a field. For him, flying a few feet above the rocks at over a hundred miles an hour was normal. [calm] So on August 14th, 2013, near Martigny in the Swiss Alps, this was supposed to be an easy flight. At around eleven a.m., he and a friend jumped out of a helicopter at almost eleven thousand feet.
 

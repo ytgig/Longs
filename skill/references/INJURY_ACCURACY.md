@@ -34,8 +34,8 @@
 - The volcano jolts on every injury beat.
 
 ## Placement in the video
-- The hook names the injuries in words from the first second. Its pictures cut one frame before each injury (ad safety); the full
-  injuries come inside the entries.
+- The hook names the impacts and injuries in words from the first second, without saying anyone died. Its pictures cut one
+  frame before each injury (ad safety); the full injuries come inside the entries.
 - On-screen text never spells gore words; if it ever must, censor it ("bl**d").
 
 ## Worked examples (mountain-deaths video)

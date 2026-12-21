@@ -9,9 +9,16 @@ never its sentences. Craft notes: `docs/REFERENCE_NOTES.md`.
 - 8:00+ unlocks mid-roll ads on YouTube: for that, 4 entries or ~1,650 words.
 
 ## Shape
-1. **Hook (≤ 20 s)** — the user's rule: the viewer knows within the first seconds that this is about injuries. One line per
-   entry, each naming the injury concretely ("…so hard they could only identify him by his DNA"), then the promise
-   ("These are the most painful … And trust me, they only get worse.").
+0. **Word choice (user rule, 2026-12-21): "incidents", never "deaths".** The hook, the title and the host's framing say
+   "the most painful incidents in …". The reference channel says "deaths"; this is our difference. Inside an entry the story
+   still tells plainly how it ended.
+1. **Hook (≤ 15 s)** — the user's rule: the viewer knows within the first seconds that this is about injuries. One short line
+   per entry with what hit them or what they went through — the impact or the injury, concrete (a speed, a distance, what
+   split) — and **never that they died** (no "killed", "died", "death", "DNA", "funeral" in the hook). Then the promise:
+   "Welcome to the most painful incidents in … And trust me, they only get worse."
+   The user's model hook (mountain sports): "This man hit a mountain at a hundred and twenty-five miles an hour. This world
+   champion was thrown down almost a kilometre of rock cliffs inside an avalanche. And this twenty-year-old's own safety net
+   split his pelvis apart. Welcome to the most painful incidents in mountain sports. And trust me, they only get worse."
 2. **Entries, least painful first.** User rule (2026-12-21), for every script: **short normal → "But this time" → BAM → the injuries in detail.**
    - **Incident name read as the title** ("The Safety Net Incident.") — the title card shows the number and the name.
    - **The normal (short, ~80–110 words):** how good they were and how ordinary this was for them — the credential, one

@@ -2,15 +2,15 @@ import re
 from parts import PARTS
 plain = lambda tx: re.sub(r'\s*\[[^\]]*\]\s*', ' ', tx).strip().replace('  ', ' ')
 words = sum(len(plain(tx).split()) for _, tx, _ in PARTS)
-H = f"""# The Most Painful Mountain Sports Deaths Ever — script v3 for publication (2026-12-21)
+H = f"""# The Most Painful Mountain Sports Incidents Ever — script v3.1 for publication (2026-12-21)
 
 Horizontal 16:9, three entries, worst last. **{words} words** ≈ {words/3.52/60:.1f} min of speech at the Young Jamal pace (3.52 words/s), about **6.5 min** with the pauses kept.
 
 **How every entry is built (user rule, 2026-12-21, for all scripts):** a short "normal" — how good they were and how ordinary this was for them → "But this time…" → BAM → the injuries in detail: what hit what, what happened to the body, what was left, how it ended. The time before the injury is short; the injury is the longest part. Never "he died of multiple injuries": the injuries are described as they are on record, and if the record has no details, the script says so instead of inventing them.
 Delivery devices kept from the reference: incident name read as the title, "But then / But this time", "Like…", "Here's what that means", "The worst part", the "don't look up the real footage" aside before #1, a pop-culture aside, the "Once again…" recap, the outro moral and our sign-off ("stay in one piece").
-Hook: the first three lines name the three injuries.
+Hook (user's own wording, 2026-12-21): one line per entry with what hit them or what they went through — never that they died — then "Welcome to the most painful incidents in mountain sports." We always say **incidents**, never "deaths" (the reference channel says deaths; this is our difference).
 
-Title options: "The Most Painful Mountain Sports Deaths Ever" / "The Most Painful Deaths in Mountain Sports".
+Title options: "The Most Painful Mountain Sports Incidents Ever" / "The Most Painful Incidents in Mountain Sports".
 
 ## Structure and the volcano meter
 | Part | What | Volcano (top-left) |

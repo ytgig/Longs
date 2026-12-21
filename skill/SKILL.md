@@ -7,7 +7,7 @@ description: Make a long horizontal ranking video (6-9 min) of real painful deat
 
 A 16:9 video that ranks true, painful incidents (deaths, injuries) worst last. Real-looking places, our cartoon characters,
 and the injuries shown exactly as they happened.
-First video: **The Most Painful Mountain Sports Deaths Ever** (look test 2026-12-13; script v3 2026-12-21).
+First video: **The Most Painful Mountain Sports Incidents Ever** (look test 2026-12-13; script v3.1 2026-12-21).
 
 Everything lives in the GitHub repo **ytgig/Longs** (`https://github.com/ytgig/Longs.git`). Attach it with add_repo, clone it, and read it first. Save every step there (commit + push):
 - `skill/references/` — the full specs: VOLCANO_METER.md, INJURY_ACCURACY.md, SOUND.md, SCRIPT_DELIVERY.md.
@@ -52,8 +52,13 @@ Also save the project's SCRIPT/BUILD notes to the claude.ai Project.
   screen for the hook, explainers and asides; he talks with the voice (mouth from `env.json`).
 
 ## Script (full spec: `skill/references/SCRIPT_DELIVERY.md`)
-- **Hook:** within the first seconds the viewer knows it is about injuries: one concrete injury line per entry, then
-  "These are the most painful … And trust me, they only get worse."
+- **We say "incidents", never "deaths"** (user rule, 2026-12-21) — in the hook, the title and the host's framing ("the most
+  painful incidents in …"). The reference channel says "deaths"; this is our difference.
+- **Hook (user rule):** one short line per entry with what hit them or what they went through — the impact or the injury,
+  concrete (speed, distance, what split) — and **never that they died**. Then "Welcome to the most painful incidents in …
+  And trust me, they only get worse." The user's model hook: "This man hit a mountain at a hundred and twenty-five miles an
+  hour. This world champion was thrown down almost a kilometre of rock cliffs inside an avalanche. And this twenty-year-old's
+  own safety net split his pelvis apart. Welcome to the most painful incidents in mountain sports. And trust me, they only get worse."
 - **Each entry (user rule, all scripts):** incident name read as the title → a SHORT normal: how good they were and how ordinary
   this was ("racers hit the nets all the time") → "But this time…" → BAM → **the injuries in detail, the longest part**: what hit
   what, what happened to the body part by part, what was left, why it kills, the rescue or hospital fight → short aftermath and
