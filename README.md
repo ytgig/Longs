@@ -12,7 +12,12 @@ Characters are drawn with the same 2D cartoon code as our shorts (the `toon.ts` 
 The repo holds no voice recordings, reference-channel videos, frames or transcripts. Keep it that way.
 
 
-## Skill and base (2026-12-21)
+## The general formula for every long video (2026-12-21)
+Everything under `skill/` is the general formula that applies to ALL long-form videos (not only one topic): script shape,
+injury accuracy, the volcano meter, host, title cards, sound levels, backgrounds, engine and QA. `projects/<name>/` holds
+only what is specific to one video (its script, plates, scenes).
+
+## Skill and base
 - `skill/SKILL.md` — the **long-cartoon-ranking** skill: how we make these long videos end to end. Specs in `skill/references/`:
   the volcano pain meter, injury accuracy, sound (SFX under the voice), script delivery copied from the reference.
 - `base/cartoon-3d-short/` — the shorts skill this one is built on (SKILL.md, templates, text reports). The reference frames and
