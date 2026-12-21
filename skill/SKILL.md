@@ -7,9 +7,9 @@ description: Make a long horizontal ranking video (6-9 min) of real painful deat
 
 A 16:9 video that ranks true, painful incidents (deaths, injuries) worst last. Real-looking places, our cartoon characters,
 and the injuries shown exactly as they happened.
-First video: **The Most Painful Mountain Sports Deaths Ever** (look test 2026-12-13; script v2 2026-12-21).
+First video: **The Most Painful Mountain Sports Deaths Ever** (look test 2026-12-13; script v3 2026-12-21).
 
-Everything lives in the GitHub repo **ytgig/Longs** (`https://github.com/ytgig/Longs.git`). Attach it with add_repo, clone it, and read it first:
+Everything lives in the GitHub repo **ytgig/Longs** (`https://github.com/ytgig/Longs.git`). Attach it with add_repo, clone it, and read it first. Save every step there (commit + push):
 - `skill/references/` — the full specs: VOLCANO_METER.md, INJURY_ACCURACY.md, SOUND.md, SCRIPT_DELIVERY.md.
 - `engine/` — the renderer (Node + @napi-rs/canvas), `toon.ts` cast, `cast.ts`, `lib.ts`, scenes. `docs/ENGINE.md`.
 - `audio/` — SFX synthesis (`dsp.py`, `sfx_gen.py`, `sfx.py`) and `mix_long.py` (SFX kept under the voice).
@@ -18,7 +18,7 @@ Everything lives in the GitHub repo **ytgig/Longs** (`https://github.com/ytgig/L
 - `base/cartoon-3d-short/` — the shorts skill this one is built on. Its **Cast rules** (faces on skin, NPC vs non-NPC),
   **Build-right checklist**, **Final QA**, **Fast fixes** and **Gotchas** apply here too, unless this file says otherwise.
 
-Save every step to the repo (commit + push) and the project's SCRIPT/BUILD notes to the claude.ai Project.
+Also save the project's SCRIPT/BUILD notes to the claude.ai Project.
 
 ## Reference and privacy
 - The delivery reference is a horizontal stickman ranking video of extreme-sports deaths the user sent. It is private study
@@ -44,7 +44,7 @@ Save every step to the repo (commit + push) and the project's SCRIPT/BUILD notes
   Vehicles and big props are realistic cut-outs (transparent PNGs).
 - **Characters are the Shorts cast** (`engine/toon.ts`, unchanged): flat 2D bean heads, ink outlines, ink-dot hands, turned ~30°,
   expressive (dumb, funny) faces, poses key-to-key on twos. Extras (helmets, wings, wigs, props) in `engine/cast.ts`.
-- **Injuries are shown exactly as on record** (below).
+- **Injuries are described and shown exactly as on record** (below).
 - **The pain meter is a volcano** (below).
 - **SFX always under the voice** (below).
 - On-screen text only on title cards, the volcano label and date stamps. No captions, arrows, ?!, HUD or labels.
@@ -65,11 +65,12 @@ Save every step to the repo (commit + push) and the project's SCRIPT/BUILD notes
 - Humour targets situations, never the victims.
 
 ## Injury accuracy (full spec: `skill/references/INJURY_ACCURACY.md`)
-- What is on record is what we show: a leg torn off is shown torn off; part of a head gone is shown gone, with what was left.
-- Never invent an injury the record doesn't have; when the record is vague, show only the documented outcome.
+- What is on record is what we say and show: a leg torn off is shown torn off; part of a head gone is shown gone, with what was left.
+- Never invent an injury the record doesn't have; when the record is vague, say so and show only the documented outcome.
+  If too little is known for a strong entry, suggest swapping the case.
 - Clear, not savoured: one 1-2 s read, then cut to the consequence. Cartoon look: flat dark-red blood with one highlight, ink outlines.
 - The hook's pictures cut one frame before each injury (ad safety); full injuries inside the entries.
-- The script carries an injury table (on record → shown), approved with the script.
+- The script carries an injury table (on record → said and shown), approved with the script.
 
 ## Volcano meter (full spec: `skill/references/VOLCANO_METER.md`)
 Top-left, whole video. Asleep (hook) → awake and smoking, PAINFUL (#3) → glowing cracks and bubbling lava, HORRIFYING (#2) →
