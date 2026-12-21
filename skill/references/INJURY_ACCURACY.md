@@ -10,8 +10,12 @@
    (body destroyed beyond recognition; a body that doesn't get up; doctors failing) and nothing more specific.
 3. **Clear, not savoured.** One clean read of the injury (about 1–2 s), held long enough to understand, then cut to the
    consequence (the trail, the rescuers, the hospital). No slow-motion lingering, no extreme close-ups that exist only to shock.
-4. **The script says it too.** The narration names the injury plainly (as the reference does); the picture matches the words
-   exactly, no more and no less.
+4. **The script describes it in detail** (user rule, 2026-12-21). Not "he died with multiple injuries" — we say what happened to
+   the body: what hit what, which bone broke, what tore, what was left, why it killed, how long it took. The injury is the
+   longest part of each entry; the time before it is short. The picture matches the words exactly, no more and no less.
+5. **No record, no invention — said out loud.** If the sources give no details, the narration says so plainly and describes in
+   detail what is on record (the fall, the hits, the rescue). If too little is known for a strong entry, suggest swapping the
+   case for one with documented injuries.
 
 ## Research
 - Every injury needs a source: police statements, reputable news, court/inquest records, official reports, encyclopedias citing them.

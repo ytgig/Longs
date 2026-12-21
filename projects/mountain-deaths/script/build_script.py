@@ -2,11 +2,13 @@ import re
 from parts import PARTS
 plain = lambda tx: re.sub(r'\s*\[[^\]]*\]\s*', ' ', tx).strip().replace('  ', ' ')
 words = sum(len(plain(tx).split()) for _, tx, _ in PARTS)
-H = f"""# The Most Painful Mountain Sports Deaths Ever — script v2 for publication (2026-12-21)
+H = f"""# The Most Painful Mountain Sports Deaths Ever — script v3 for publication (2026-12-21)
 
-Horizontal 16:9, three entries, worst last. **{words} words** ≈ {words/3.52/60:.1f} min of speech at the Young Jamal pace (3.52 words/s), about **7 min** with the pauses kept.
-Delivery copied from the reference ranking video (structure and devices, our own words): incident name read as the title, a sensory opening with time and place, who the person was, an "imagine" or "by the way" explainer with one hard number, the turn ("But then, in an instant…" / "Like, the whole slope."), the injury told exactly as it is on record, "The worst part?", an investigation or rescue beat, a one-line moral, the "don't look up the real footage" aside before the last entry, a pop-culture aside, the "Once again…" injury recap, and the outro moral with our own sign-off ("stay in one piece").
-Hook: the first three lines name the three injuries, so from second one the viewer knows this is about injuries.
+Horizontal 16:9, three entries, worst last. **{words} words** ≈ {words/3.52/60:.1f} min of speech at the Young Jamal pace (3.52 words/s), about **6.5 min** with the pauses kept.
+
+**How every entry is built (user rule, 2026-12-21, for all scripts):** a short "normal" — how good they were and how ordinary this was for them → "But this time…" → BAM → the injuries in detail: what hit what, what happened to the body, what was left, how it ended. The time before the injury is short; the injury is the longest part. Never "he died of multiple injuries": the injuries are described as they are on record, and if the record has no details, the script says so instead of inventing them.
+Delivery devices kept from the reference: incident name read as the title, "But then / But this time", "Like…", "Here's what that means", "The worst part", the "don't look up the real footage" aside before #1, a pop-culture aside, the "Once again…" recap, the outro moral and our sign-off ("stay in one piece").
+Hook: the first three lines name the three injuries.
 
 Title options: "The Most Painful Mountain Sports Deaths Ever" / "The Most Painful Deaths in Mountain Sports".
 
@@ -14,24 +16,25 @@ Title options: "The Most Painful Mountain Sports Deaths Ever" / "The Most Painfu
 | Part | What | Volcano (top-left) |
 |---|---|---|
 | 1 | Hook: three injuries, then the host | asleep, one rumble on "only get worse" |
-| 2–5 | #3 The Bond Incident — Mark Sutton, wingsuit, 2013 | wakes up, smoke — PAINFUL |
-| 6–8 | #2 The Avalanche Incident — Estelle Balet, avalanche, 2016 | cracks glow, lava bubbles — HORRIFYING |
-| 9 | Aside: don't look up the real footage | rumbling |
-| 10–13 | #1 The Safety Net Incident — Gernot Reinstadler, downhill, 1991 | full eruption, nonstop lava — NIGHTMARE |
-| 14 | Outro and sign-off | settles back to sleep |
+| 2–3 | #3 The Bond Incident — Mark Sutton, wingsuit, 2013 | wakes up, smoke — PAINFUL |
+| 4–5 | #2 The Avalanche Incident — Estelle Balet, avalanche, 2016 | cracks glow, lava bubbles — HORRIFYING |
+| 6 | Aside: don't look up the real footage | rumbling |
+| 7–9 | #1 The Safety Net Incident — Gernot Reinstadler, downhill, 1991 | full eruption, nonstop lava — NIGHTMARE |
+| 10 | "Once again" recap, outro, sign-off | settles back to sleep |
 
-## Injury accuracy (what is on record = what we show)
-| Who | On record | What the animation shows |
+## Injury accuracy (what is on record = what we say and show)
+| Who | On record | What the script says / the animation shows |
 |---|---|---|
-| Sutton | hit a rocky ridge at ~125 mph (police est. 200–250 km/h); died instantly; injuries so severe he could only be identified by DNA | the body smashes into the rock and is destroyed beyond recognition; torn wingsuit, helmet flying; aftermath with rescue helicopter |
-| Balet | swept by a ~1 km avalanche, carried ~3,000 ft through a rocky ravine; had helmet, beacon, airbag; dug out, rescuers flown in, resuscitation failed; died at the scene of her injuries | repeated impacts with rocks inside the slide, airbag inflating, rescuers digging and doing CPR; no specific wound is invented because none is on record |
-| Reinstadler | ski tip caught in the safety net in the Ziel-S; "nearly torn apart"; pelvis split, lower-abdomen blood vessels torn, right leg nearly torn off; blood trail several metres across the snow; transfusions in Interlaken; died 0:43, 19 Jan 1991, bled to death | leg locked in the net while the body flies on; the hips split; the right leg tears almost off at the hip and hangs by a strip; metres-long blood trail; blood bags in hospital |
+| Sutton | hit a rocky ridge at 200–250 km/h (125–155 mph, police); line "too close to the ground"; died instantly; injuries so severe he could only be identified by DNA | the speed as a 50-storey fall onto stone (physics: 125 mph ≈ a 160 m fall); nothing but fabric between him and the rock; body damaged beyond recognition, DNA needed; shown: body smashed and destroyed beyond recognition on the ridge |
+| Balet | a slab broke under her; thrown into a much steeper neighbouring couloir crossed by rock bands; carried ~1 km down the rock bands; helmet, beacon, airbag; dug out by the film crew before the rescuers (Air-Glaciers, ~20 min); CPR failed; died at the scene of the fall | the fall described step by step (washing machine at up to 80 mph, one rock band after another, hit after hit); the script says plainly that the exact injury list was never published and none is invented |
+| Reinstadler | skis caught an edge; into the coarse-mesh net at full speed; a ski tip caught in the net; pelvis split; severe tears of the lower-body blood vessels; right leg almost torn off; blood trail metres long; emergency doctors at once, helicopter to Interlaken, six-hour emergency operation, many transfusions; internal bleeding not stopped; died 0:43, 19 Jan 1991 | all of it, in that order, plus why a split pelvis bleeds so much (big vessels along the pelvis; ~5 litres of blood in a body) |
 
 ## Verified facts (sources)
-- **Sutton:** 14 Aug 2013, Trient area near Martigny, Valais; 42; former British Army officer (Gurkha Rifles); Bond double at the London 2012 opening with Gary Connery as the Queen; one of ~20 top wingsuit flyers gathered to film; jumped ~11 a.m. from a helicopter at 3,300 m (10,800 ft) with a friend; police: line "too close to the ground", impact 200–250 km/h, died instantly; identified by DNA; thermal winds examined; 13th wingsuit death of 2013; Connery: "know your limits… live to tell your stories". — ITV (itv.com/news/update/2013-08-15/olympic-stuntman-likely-to-have-crashed-at-125mph), The Local (thelocal.com/20130814/british-wingsuit-flyer-dies-in-swiss-alps; AFP quote apiwp.thelocal.com/?p=40592), Star Tribune/AP, swissinfo, Wikipedia "Mark Sutton".
-- **Balet:** born 19 Dec 1994; youngest FWT champion (2015), title defended at Verbier 2 Apr 2016; 17 Apr post "Can't wait for more filming next week"; 19 Apr 2016 ~8 a.m. on Le Portalet above Orsières, filming her first film; second rider through a ravine, the first was not caught; avalanche ~1 km, carried ~3,000 ft; helmet, beacon, airbag; Air Glaciers rescue, freed, resuscitation failed, died at the scene of her injuries. — National Geographic, NBC News, Fox/AP, TRT/Valais police, BuzzFeed News, Wikipedia "Estelle Balet".
+- **Sutton:** 14 Aug 2013, Trient area near Martigny, Valais; 42; very experienced wingsuit pilot (ITV); a year earlier jumped from the top of the Eiger and glided for minutes before landing with friends (NPR); Bond double at the London 2012 opening with Gary Connery as the Queen; ~20 top flyers at a three-day filming event (first day); jumped ~11 a.m. from a helicopter at 3,300 m (10,800 ft) with a friend; police: trajectory too close to the ground, impact 200–250 km/h, died instantly; identified only by DNA; thermal winds examined. — ITV (itv.com/news/update/2013-08-15/olympic-stuntman-likely-to-have-crashed-at-125mph; …/olympic-parachutist-was-experienced-with-wing-suits), NPR (npr.org/sections/thetwo-way/2013/08/27/215784315), The Local/AFP, Star Tribune/AP, swissinfo, Wikipedia "Mark Sutton".
+- **Balet:** born 19 Dec 1994; FWT champion 2015 (youngest ever) and 2016; 19 Apr 2016 just after 8 a.m. on Le Portalet above Orsières, filming her first film; Géraldine Fasnacht rode first; a small slab broke as Estelle passed, throwing her into a much steeper couloir crossed by rock bands; carried nearly 1 km down the rock bands; helmet, beacon, airbag; already dug out by the film crew when Air-Glaciers rescuers arrived ~20 min later; resuscitation failed, died at the scene. — Le Temps ("Estelle Balet, la ligne brisée"), swissinfo/Keystone-ATS (FR), Le Nouvelliste, National Geographic, Washington Post/AP, TRT/Valais police, Wikipedia.
 - **Avalanche speed:** slab avalanches reach 60–80 mph within ~5 s (Utah Avalanche Center).
-- **Reinstadler:** born 24 Aug 1970 (20); qualifying run 18 Jan 1991 on the Lauberhorn, Wengen (longest World Cup downhill, ~4.5 km); caught an edge and lost control in the Ziel-S (~5 m between rocks and net); a ski tip caught in the net; pelvis split, lower-abdomen vessels injured, right leg nearly torn off; blood trail metres long; several transfusions at Interlaken hospital; died 0:43 on 19 Jan, bled to death; the three Wengen races cancelled; net mesh made smaller; plaque at the finish since 1992. — derStandard (derstandard.at/story/2000123414870), sport1, plattformj.ch/artikel/160290, UPI 1991, Wikipedia "Gernot Reinstadler", Wikipedia "1990–91 FIS Alpine Ski World Cup".
+- **Reinstadler:** born 24 Aug 1970 (20); qualifying run 18 Jan 1991, Lauberhorn, Wengen (longest World Cup downhill, 4.48 km); skis caught an edge in the Ziel-S, into the coarse-mesh net at full speed; ski tip caught; pelvis split, severe vascular injuries, right leg almost torn off; blood trail several metres; immediate emergency doctors, helicopter, six-hour emergency operation with many transfusions at Interlaken; internal bleeding not stopped; died 0:43 on 19 Jan; the Wengen races cancelled; finer net mesh afterwards; plaque since 1992. — taz ("Gedenken an Gernot Reinstadler"), sport1, derStandard, ORF, plattformj.ch, Washington Post (19 Jan 1991), UPI 1991, Wikipedia.
+- **Medicine/physics (general):** an adult body holds about 5 litres of blood; large vessels run along the pelvis, so pelvic fractures can bleed massively; 125 mph = 56 m/s ≈ the speed after a ~160 m (≈50-storey) fall.
 
 ## Script (voice parts = scene boundaries)
 """
@@ -59,7 +62,7 @@ All are our own cartoon designs, not traced from photos of the real people.
 ## Notes
 - First 30 s: words name the injuries, pictures cut a frame before them (keeps the video safer for ads). Injuries are shown in full from #3 on.
 - On-screen text only on title cards, the volcano label and date stamps.
-- Length ≈ 7 min. YouTube allows mid-roll ads from 8:00; if mid-rolls matter, a fourth entry or longer stories would get there.
+- Length ≈ 6.5 min with pauses. YouTube allows mid-roll ads from 8:00; a fourth entry would get there.
 """
 open('SCRIPT.md', 'w').write(H + body + tail)
 open('eleven_v4.txt', 'w').write(ev + "\n")

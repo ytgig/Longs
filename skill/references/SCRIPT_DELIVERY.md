@@ -5,25 +5,27 @@ never committed). The user's rule: copy its delivery fully, because it works; do
 never its sentences. Craft notes: `docs/REFERENCE_NOTES.md`.
 
 ## Budget
-- Young Jamal pace: 3.52 words/s; pauses are kept, so add ~1 s per part. ~1,250–1,350 words ≈ 6.5–7 min.
+- Young Jamal pace: 3.52 words/s; pauses are kept, so add ~1 s per part. ~1,200–1,300 words ≈ 6–6.5 min.
 - 8:00+ unlocks mid-roll ads on YouTube: for that, 4 entries or ~1,650 words.
 
 ## Shape
 1. **Hook (≤ 20 s)** — the user's rule: the viewer knows within the first seconds that this is about injuries. One line per
    entry, each naming the injury concretely ("…so hard they could only identify him by his DNA"), then the promise
    ("These are the most painful … And trust me, they only get worse.").
-2. **Entries, least painful first.** Each one:
+2. **Entries, least painful first.** User rule (2026-12-21), for every script: **short normal → "But this time" → BAM → the injuries in detail.**
    - **Incident name read as the title** ("The Safety Net Incident.") — the title card shows the number and the name.
-   - **Sensory opening:** time, place, weather, light ("January 1991. Wengen, Switzerland.").
-   - **Who:** name, age, why they mattered (a credential or a famous moment).
-   - **Foreshadow:** one line that this time it ends differently ("This time, there would be no crowd. And no applause.").
-   - **Explainer with one hard number**, as "Imagine…" or "X, by the way, means…" (wingsuit = flying squirrel; avalanche 0→80 mph in 5 s).
-   - **The build:** a few seconds where everything is perfect.
-   - **The turn:** "But then, in an instant…", "Then the snow under her started to move. Like, the whole slope."
-   - **The injury, exactly as on record** (see INJURY_ACCURACY.md), named plainly.
-   - **"The worst part?"** — the twist of the knife (she did everything right; the net was meant to catch him).
-   - **Aftermath:** rescuers, hospital, investigation, what changed.
-   - **One-line moral** that closes the entry ("Even the best in the world are tiny next to a mountain.").
+   - **The normal (short, ~80–110 words):** how good they were and how ordinary this was for them — the credential, one
+     "they'd done it before" fact, and the everyday rule that usually keeps people safe ("Racers hit the nets all the time.
+     You crash, the net catches you, you get up embarrassed."). Time and place in one line. No long scene-setting.
+   - **"But this time…"** — the one thing that broke the normal, in one or two sentences.
+   - **BAM** — the hit, short and hard ("His body kept going. His leg didn't.").
+   - **The injuries in detail — the longest part of the entry (~150–200 words):** what hit what and how fast; what happened to
+     the body, part by part, in plain words; what was left; why that injury kills (a simple body fact: "your whole body only holds
+     about five litres of blood"); a speed or force comparison ("like falling off a fifty-storey building onto stone"); the rescue
+     or hospital fight; the time of death if known. **Never** "he died of multiple injuries" or any vague line in place of
+     the injuries. If the record has no details, say so on air ("the exact list of her injuries was never made public, and we're
+     not going to invent one") and describe in detail what *is* on record (the fall, the hits, the rescue).
+   - **Aftermath + one-line moral**, short.
    - A retention bridge at the end of the first entry ("…that's the least painful one on this list.").
 3. **Sincere aside before #1:** there is real footage, I'm not showing it, don't look for it, it stays in your head, especially
    if you're young; "that's why I draw these".

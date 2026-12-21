@@ -54,12 +54,13 @@ Save every step to the repo (commit + push) and the project's SCRIPT/BUILD notes
 ## Script (full spec: `skill/references/SCRIPT_DELIVERY.md`)
 - **Hook:** within the first seconds the viewer knows it is about injuries: one concrete injury line per entry, then
   "These are the most painful … And trust me, they only get worse."
-- **Each entry, reference delivery:** incident name read as the title → sensory opening (time, place) → who → foreshadow →
-  explainer with one hard number ("Imagine…", "…by the way, means…") → the perfect build → the turn ("But then, in an instant…",
-  "Like, the whole slope.") → the injury exactly as on record → "The worst part?" → aftermath → one-line moral.
+- **Each entry (user rule, all scripts):** incident name read as the title → a SHORT normal: how good they were and how ordinary
+  this was ("racers hit the nets all the time") → "But this time…" → BAM → **the injuries in detail, the longest part**: what hit
+  what, what happened to the body part by part, what was left, why it kills, the rescue or hospital fight → short aftermath and
+  a one-line moral. Never "died of multiple injuries"; if the record has no details, say so on air and describe what is on record.
 - Sincere "don't look up the real footage" aside before #1; a pop-culture aside in the worst entry; "Once again…" injury recap;
   outro moral; sign-off **"And as always, stay in one piece."**
-- ~1,250-1,350 words ≈ 6.5-7 min at 3.52 words/s with pauses. 8:00+ (mid-roll ads) needs a 4th entry or ~1,650 words.
+- ~1,200-1,300 words ≈ 6-6.5 min at 3.52 words/s with pauses. 8:00+ (mid-roll ads) needs a 4th entry or ~1,650 words.
 - Every claim sourced in SCRIPT.md; unverified claims (including the reference's) are never used.
 - Humour targets situations, never the victims.
 
