@@ -127,18 +127,10 @@ add(wet_slide(0.4, r), 31.95, -16)
 add(seg(G.breeze(1.45, r, 1.4, 0.8, 1500), 32.55, 34.0, 0.1, 0.3), 32.55, -15)
 add(seg(st(G.flag_flutter(1.45, r)), 32.55, 34.0, 0.1, 0.3), 32.55, -22, 0.3)
 
-# ---- duck under the voice, mix
+# ---- mix: SFX kept under the voice (audio/mix_long.py)
+from mix_long import mix
 v, _sr = read_wav(VOICE)
-v = v[0]
-V = np.zeros((2, N)); V[:, :min(N, len(v))] = v[:N]
-env = np.array(json.load(open(ENV)))
-fr = np.clip((np.arange(N) / SR * 30).astype(int), 0, len(env) - 1)
-e = np.where(np.arange(N) / SR < len(env) / 30, env[fr], 0.0)
-k = int(0.12 * SR); e = np.convolve(e, np.ones(k) / k, mode="same")          # smooth (attack/release ~120 ms)
-duck = 10 ** (-9 * np.clip(e / 0.15, 0, 1) / 20)
-bus = 0.7 * np.tanh(bus / 0.7)                                  # soft-limit the SFX bus (the voice is never touched)
-mix = V * 1.0 + bus * duck[None, :]
-pk = np.max(np.abs(mix))
-if pk > 0.97: mix *= 0.97 / pk
-write_wav(OUT, mix)
-print("mix peak", 20 * np.log10(np.max(np.abs(mix))), "sfx peak", 20 * np.log10(np.max(np.abs(bus)) + 1e-9))
+rep = {}
+out = mix(v, bus, json.load(open(ENV)), report=rep)
+write_wav(OUT, out)
+print("mix", rep)

@@ -10,3 +10,10 @@ The production foundation for our long-form horizontal videos (16:9, ~6 min): ra
 Characters are drawn with the same 2D cartoon code as our shorts (the `toon.ts` cast in the ytgig/Shorts repo, `cartoon-shorts-pipeline`).
 
 The repo holds no voice recordings, reference-channel videos, frames or transcripts. Keep it that way.
+
+
+## Skill and base (2026-12-21)
+- `skill/SKILL.md` — the **long-cartoon-ranking** skill: how we make these long videos end to end. Specs in `skill/references/`:
+  the volcano pain meter, injury accuracy, sound (SFX under the voice), script delivery copied from the reference.
+- `base/cartoon-3d-short/` — the shorts skill this one is built on (SKILL.md, templates, text reports). The reference frames and
+  contact sheets are deliberately not included (private study material).
