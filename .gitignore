@@ -8,7 +8,11 @@ out/
 refs/
 *.png
 *.jpg
-projects/**/bg/
 projects/**/standin/
 projects/**/voice/*.wav
 __pycache__/
+
+# keep the user voice and the plates (work must never be lost)
+!projects/**/voice/full.mp3
+!projects/**/plates/*.jpg
+!projects/**/plates/*.png
