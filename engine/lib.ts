@@ -45,7 +45,7 @@ export const noise1 = (t: number, s: number) => Math.sin(t * 1.7 + s) * 0.5 + Ma
 // ---------------- plates ----------------
 const plates: Record<string, Image | null> = {};
 export const loadPlates = async (dir: string, names: string[]) => {
-  for (const n of names) { const f = `${dir}/${n}.png`; plates[n] = existsSync(f) ? await loadImage(f) : null; }
+  for (const n of names) { const f = existsSync(`${dir}/${n}.png`) ? `${dir}/${n}.png` : `${dir}/${n}.jpg`; plates[n] = existsSync(f) ? await loadImage(f) : null; }
 };
 export const hasPlate = (n: string) => !!plates[n];
 /** camera: stage point (cx, cy) at the centre, zoom z, roll r (deg) */
@@ -81,6 +81,7 @@ export type Fig = { who: Who; x: number; y: number; s: number; rot?: number; opt
 /** a figure: soles centre at stage (x, y), s = px per design unit; rotation about the soles */
 export const drawFig = (g: G, f: Fig) => {
   const L = layout(f.who, f.opts.crouch ?? 0);
+  if (f.opts.mode === "sit") { const d = 975 - 0.2 * L.HH - L.torsoBot; L.torsoBot += d; L.chin += d; L.hc += d; } // extras follow the seated body
   if (f.shadow) { // soft contact shadow on the ground plate
     g.save(); g.translate(f.x, f.y); g.scale(1, 0.22);
     const r = 150 * f.s, gr = g.createRadialGradient(0, 0, 0, 0, 0, r);

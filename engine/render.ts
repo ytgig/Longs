@@ -9,7 +9,7 @@ const [, , sceneName, plateDir, fbDir, out, stills, envPath] = process.argv;
   const S = await import(`./scenes/${sceneName}`);
   // real plates where downloaded, stand-ins otherwise
   const lib = await import("./lib");
-  for (const n of S.PLATES) await loadPlates(existsSync(`${plateDir}/${n}.png`) ? plateDir : fbDir, [n]);
+  for (const n of S.PLATES) await loadPlates(existsSync(`${plateDir}/${n}.png`) || existsSync(`${plateDir}/${n}.jpg`) ? plateDir : fbDir, [n]);
   if (envPath) setEnv(JSON.parse(readFileSync(envPath, "utf8")));
   const cv = createCanvas(W, H), g: any = cv.getContext("2d");
   const draw = (t: number) => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.fillStyle = "#000"; g.fillRect(0, 0, W, H); S.frame(g, t); };
