@@ -24,9 +24,9 @@ const h1: Shot = { a: 0, b: 2.05, draw: (g, t, k) => { // beside him, rocks tear
 } };
 const h1b: Shot = { a: 2.05, b: HIT, draw: (g, t, k) => { // from behind the ridge: the wall fills the frame
   const kk = easeIn(k), z = 1.05 + 1.3 * kk;
-  blurPlate(g, "raw4", { cx: 960, cy: 600, z }, 40 * kk, 20 * kk, ROCK, 4);
+  blurPlate(g, "raw4", { cx: 960, cy: 540 + 60 * kk, z }, 40 * kk, 20 * kk, ROCK, 4);
   const tc = twos(t), q = easeIn(clamp((tc - 2.05) / (HIT - 2.05)));
-  flyer(g, { suit: RED, x: mixN(120, 1130, 0.35 * k + 0.65 * q), y: mixN(300, 600, k) + 14 * noise1(tc * 5, 2), s: mixN(1.5, 1.0, q), rot: 12 + 7 * noise1(tc * 4, 2), t: tc, expr: "shock", look: 1, flail: 1 });
+  flyer(g, { suit: RED, x: mixN(400, 1130, 0.35 * k + 0.65 * q), y: mixN(300, 600, k) + 14 * noise1(tc * 5, 2), s: mixN(1.5, 1.0, q), rot: 12 + 7 * noise1(tc * 4, 2), t: tc, expr: "shock", look: 1, flail: 1 });
   speedLines(g, t, 195, 1.2 + k, "255,255,255", 21); vignette(g, 0.35 + 0.3 * k, "40,0,0");
 } };
 const h1c: Shot = { a: HIT, b: 4.02, draw: (g, t) => {
@@ -144,7 +144,7 @@ const b1: Shot = { a: 20.78, b: 24.42, draw: (g, t, k) => { // the best: effortl
   drawPlate(g, "raw4", { cx: 760 + 420 * k, cy: 470 + 40 * k, z: 1.32 }); const tc = twos(t);
   const roll = easeOut(lin(tc, 22.35, 23.15)) * 360;
   flyer(g, { suit: { ...GREY, cam: false }, x: 470 + 60 * noise1(tc * 1.7, 2) - 120 * k, y: 300 + 50 * noise1(tc * 2.2, 5), s: 0.58, rot: 24 * noise1(tc * 3, 1), t: tc, expr: "fear", flail: 1, flap: 2 });
-  flyer(g, { suit: { ...GREY, col: "#c98a2e", seed: 540, cam: false }, x: 1540 - 330 * k, y: 850 + 60 * noise1(tc * 2, 8), s: 0.66, rot: 28 * noise1(tc * 2.7, 6), t: tc + 1, expr: "nervous", flail: 1, flap: 2 });
+  flyer(g, { suit: { ...GREY, col: "#c98a2e", seed: 540, cam: false }, x: 1600 - 120 * k, y: 890 + 60 * noise1(tc * 2, 8), s: 0.66, rot: 28 * noise1(tc * 2.7, 6), t: tc + 1, expr: "nervous", flail: 1, flap: 2 });
   const cy = 560 + 24 * Math.sin(tc * 2.2) - 60 * Math.sin((roll / 360) * Math.PI);
   g.save(); g.translate(0, 0); flyer(g, { suit: RED, x: mixN(640, 1120, easeOut(lin(t, 20.78, 21.6))) + 90 * k, y: cy, s: 1.5, rot: -5 - roll + 3 * noise1(tc, 1), headRot: roll ? -roll * 0.5 : 0, t: tc, expr: tc < 21.6 ? "calm" : tc < 23.2 ? "smug" : "grin", look: tc > 23.2 ? -0.4 : 0.8, blink: tc > 21.9 && tc < 22.0 ? 1 : 0 }); g.restore();
   speedLines(g, t, 180, 0.45, "255,255,255", 13); vignette(g, 0.25);
@@ -225,7 +225,7 @@ const b6: Shot = { a: 37.98, b: 42.66, draw: (g, t, k) => { // a few feet above 
   g.restore(); speedLines(g, t, 180, 0.7 * (1 - 0.6 * z), "255,255,255", 13); vignette(g, 0.3);
 } };
 const b7: Shot = { a: 42.66, b: 46.65, draw: (g, t, k) => { // date + place, the helicopter crosses the valley
-  drawPlate(g, "raw3", { cx: 880 + 150 * k, cy: 545, z: 1.05 + 0.09 * k });
+  drawPlate(g, "raw3", { cx: 890 + 130 * k, cy: 545, z: 1.1 + 0.06 * k });
   const hx = mixN(-200, 1330, easeOut(lin(t, 43.0, 46.9)) * 0.6 + 0.4 * lin(t, 43.0, 46.9)), hy = 520 - 180 * lin(t, 43, 46.9) + 8 * Math.sin(t * 3); heli(g, hx, hy, 440, -4 + 1.5 * Math.sin(t * 2), t);
   drawStamp(g, "AUG 14, 2013", "MARTIGNY · SWISS ALPS", t - 43.0, lin(t, 46.45, 46.65)); vignette(g, 0.22);
 } };
