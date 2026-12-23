@@ -10,8 +10,8 @@ export const DURATION = 54.3;
 export const PLATES = ["raw0", "raw1", "raw2", "raw3", "raw4", "raw5"];
 type Shot = { a: number; b: number; draw: (g: G, t: number, k: number) => void };
 type Crop = [number, number, number, number];
-const NIGHT: [string, number] = ["#26305e", 0.16], COLD: [string, number] = ["#9fb4d0", 0.1], SUN: [string, number] = ["#ffe6b0", 0.06];
-const RIDGE: Crop = [0.25, 0.6, 0.65, 1.0], ROCK: Crop = [0.27, 0.76, 0.47, 0.96], SUMMIT: Crop = [0.54, 0.22, 0.875, 0.555], FACE: Crop = [0.3, 0.02, 0.84, 0.56], CLIFF: Crop = [0.66, 0.2, 0.9, 0.44], SLOPE: Crop = [0.04, 0.45, 0.59, 1.0], NET: Crop = [0.55, 0.2, 1.0, 0.65];
+export const NIGHT: [string, number] = ["#26305e", 0.16], COLD: [string, number] = ["#9fb4d0", 0.1], SUN: [string, number] = ["#ffe6b0", 0.06];
+export const RIDGE: Crop = [0.25, 0.6, 0.65, 1.0], ROCK: Crop = [0.27, 0.76, 0.47, 0.96], SUMMIT: Crop = [0.54, 0.22, 0.875, 0.555], FACE: Crop = [0.3, 0.02, 0.84, 0.56], CLIFF: Crop = [0.66, 0.2, 0.9, 0.44], SLOPE: Crop = [0.04, 0.45, 0.59, 1.0], NET: Crop = [0.55, 0.2, 1.0, 0.65];
 const HIT = 3.5;
 
 // ===== HOOK 1: the pilot vs the mountain =====
@@ -39,8 +39,10 @@ const h1c: Shot = { a: HIT, b: 4.02, draw: (g, t) => {
 } };
 
 // ===== HOOK 2: the avalanche =====
-const board = (p: Pen) => { p.poly([...Array(20)].map((_, i) => { const a = (i / 20) * Math.PI * 2; return [300 + Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** 0.5 * 205, 992 + Math.sin(a) * 20] as P2; }), "#e8483a", 8); p.stroke([[150, 992], [450, 992]], 7, "#ffe08a"); };
-const balet = (x: number, y: number, s: number, rot: number, expr: string, arms: any, crouch = 0.5, look = 0): Fig => ({ who: C.BALET, x, y, s, rot, opts: { expr: expr as any, mode: "stand", crouch, facing: 0.3, look, arms }, behind: (p) => board(p) });
+// she wore a helmet, a beacon and an airbag that day (on record), so on the mountain she has the helmet; the beanie is for the podium
+export const BALET_H: C.Who = { ...C.BALET, o: { ...C.BALET.o, hat: null } };
+export const board = (p: Pen) => { p.poly([...Array(20)].map((_, i) => { const a = (i / 20) * Math.PI * 2; return [300 + Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** 0.5 * 205, 992 + Math.sin(a) * 20] as P2; }), "#e8483a", 8); p.stroke([[150, 992], [450, 992]], 7, "#ffe08a"); };
+export const balet = (x: number, y: number, s: number, rot: number, expr: string, arms: any, crouch = 0.5, look = 0): Fig => ({ who: BALET_H, x, y, s, rot, opts: { expr: expr as any, mode: "stand", crouch, facing: 0.3, look, arms }, behind: (p) => board(p), front: (p, L) => C.helmet(p, L, "#f3cf3e", "#2a9d96") });
 const h2a: Shot = { a: 4.02, b: 5.55, draw: (g, t, k) => {
   const cam: Cam = { cx: 960 + 60 * k, cy: 480 + 130 * k, z: 1.12 + 0.12 * k };
   drawPlate(g, "raw1", cam, { crop: FACE });
@@ -53,7 +55,7 @@ const h2a: Shot = { a: 4.02, b: 5.55, draw: (g, t, k) => {
   figLayer(g, [balet(x, y, 0.42 + 0.22 * k, -17 + 60 * pan, tc < 4.6 ? "grin" : "shock", [{ hand: [70, 420 - 40 * Math.sin(tc * 16)], bend: 0.4 }, { hand: [540, 400 + 40 * Math.sin(tc * 16)], bend: 0.4 }], 0.5, tc < 4.6 ? 0 : 1)], COLD);
   snowFx(g, t, 60, -200, 9, 0.7); vignette(g, 0.35);
 } };
-const HITS = [6.28, 7.42, 8.38];
+export const HITS = [6.28, 7.42, 8.38];
 const h2b: Shot = { a: 5.55, b: 9.22, draw: (g, t) => { // inside the slide: thrown from one rock band onto the next
   const seg = HITS.filter((h) => t >= h).length, last = seg ? HITS[seg - 1] : 5.55, next = HITS[seg] ?? 9.6, since = t - last, kk = lin(t, last, next), sd = seg % 2 ? 1 : -1;
   const sh = seg ? 30 * Math.exp(-since * 7) : 0;
@@ -74,10 +76,10 @@ const h2b: Shot = { a: 5.55, b: 9.22, draw: (g, t) => { // inside the slide: thr
 } };
 
 // ===== HOOK 3: the net =====
-const racer = (x: number, y: number, s: number, rot: number, expr: string, arms: any, crouch = 0.58, facing = 0.3): Fig => ({ who: C.RACER, x, y, s, rot, shadow: 0.8, opts: { expr: expr as any, crouch, facing, look: 1, goggles: 0, arms },
+export const racer = (x: number, y: number, s: number, rot: number, expr: string, arms: any, crouch = 0.58, facing = 0.3): Fig => ({ who: C.RACER, x, y, s, rot, shadow: 0.8, opts: { expr: expr as any, crouch, facing, look: 1, goggles: 0, arms },
   behind: (p, L) => { p.stroke([[250, 660], [110, 500]], 7, "#2a2a30"); p.stroke([[350, 660], [490, 500]], 7, "#2a2a30"); C.skisFront(p, L); }, front: (p, L) => C.helmet(p, L) });
-const TUCK = [{ hand: [262, 640], front: true, bend: 0.7 }, { hand: [338, 640], front: true, bend: 0.7 }];
-const h3a: Shot = { a: 9.22, b: 11.05, draw: (g, t, k) => {
+export const TUCK = [{ hand: [262, 640], front: true, bend: 0.7 }, { hand: [338, 640], front: true, bend: 0.7 }];
+export const h3a: Shot = { a: 9.22, b: 11.05, draw: (g, t, k) => {
   const tc = twos(t), q = clamp((tc - 9.22) / 1.83), lose = tc > 10.35, e = easeIn(q) * 0.6 + q * 0.4;
   const x = keys(q, [[0, 1000], [0.55, 830], [1, 1400]]), y = mixN(566, 1010, e), s = mixN(0.13, 0.95, e), sh = 5 * noise1(t * 40, 2) * (1 + 2 * q);
   drawPlate(g, "raw2", { cx: 960 + 130 * k + sh, cy: 560 + sh, z: 1.06 + 0.24 * easeIn(k), r: lose ? 3 * lin(t, 10.35, 11) : 0 });
@@ -86,7 +88,7 @@ const h3a: Shot = { a: 9.22, b: 11.05, draw: (g, t, k) => {
   figLayer(g, [lose ? racer(x, y, s, 16 + 10 * Math.sin(fl), "shock", [{ hand: [40, 320 + 90 * Math.sin(fl)], bend: 0.3 }, { hand: [560, 260 - 90 * Math.sin(fl)], bend: 0.3 }], 0.3) : racer(x, y, s, -9 + 4 * noise1(tc * 3, 1), "stern", TUCK)], COLD);
   speedLines(g, t, 90, 0.5, "255,255,255", 11); vignette(g, 0.4);
 } };
-const h3b: Shot = { a: 11.05, b: 11.72, draw: (g, t, k) => { // the ski tip goes through the mesh and locks; the leg stretches
+export const h3b: Shot = { a: 11.05, b: 11.72, draw: (g, t, k) => { // the ski tip goes through the mesh and locks; the leg stretches
   const d = t - 11.05, sh = 22 * Math.exp(-d * 6), tc = twos(t), pull = easeOut(clamp((tc - 11.05) / 0.6));
   drawPlate(g, "raw2", { cx: 1000 + sh * noise1(t * 70, 1), cy: 540 + sh * noise1(t * 70, 4), z: 1.25 + 0.1 * k }, { crop: NET });
   const p = new Pen(g), w = 9 * noise1(tc * 30, 2);
@@ -103,7 +105,7 @@ const h3b: Shot = { a: 11.05, b: 11.72, draw: (g, t, k) => { // the ski tip goes
   g.restore();
   shockLines(g, 1115, 500, 90, 330, lin(d, 0, 0.35), 12); if (d < 0.034) flash(g, 0.9); vignette(g, 0.5, "40,0,0");
 } };
-const h3c: Shot = { a: 11.72, b: 13.42, draw: (g, t, k) => { // x-ray: "split his pelvis apart"
+export const h3c: Shot = { a: 11.72, b: 13.42, draw: (g, t, k) => { // x-ray: "split his pelvis apart"
   drawPlate(g, "raw2", { cx: 1000, cy: 540, z: 1.5 }, { crop: NET, filter: "blur(14px) brightness(0.28)" }); grade(g, "#0b2a44", 0.72, "source-over");
   const gr = g.createRadialGradient(960, 540, 60, 960, 540, 900); gr.addColorStop(0, "rgba(90,170,220,0.45)"); gr.addColorStop(1, "rgba(90,170,220,0)"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
   const crack = lin(t, 11.8, 12.1), split = easeOut(lin(t, 12.12, 12.4)) * (0.8 + 0.25 * ease(lin(t, 12.6, 13.2))), sh = 20 * Math.exp(-Math.max(0, t - 12.12) * 6) * (t > 12.12 ? 1 : 0) + 5 * crack;
@@ -114,7 +116,7 @@ const h3c: Shot = { a: 11.72, b: 13.42, draw: (g, t, k) => { // x-ray: "split hi
 } };
 
 // ===== HOST =====
-const host = (t: number, expr: string, talk: string, extra: any, x = 960, y = 1290, s = 1.12, rot = 0): Fig => ({ who: C.HOST, x, y, s, rot, opts: { expr: (talking(t) ? talk : expr) as any, mode: "stand", facing: 0.22, blink: twos(t) % 2.3 < 0.1 ? 1 : 0, ...extra }, front: (p, L) => { C.pompom(p, L); C.bandaid(p, L, 0.22); } });
+export const host = (t: number, expr: string, talk: string, extra: any, x = 960, y = 1290, s = 1.12, rot = 0): Fig => ({ who: C.HOST, x, y, s, rot, opts: { expr: (talking(t) ? talk : expr) as any, mode: "stand", facing: 0.22, blink: twos(t) % 2.3 < 0.1 ? 1 : 0, ...extra }, front: (p, L) => { C.pompom(p, L); C.bandaid(p, L, 0.22); } });
 const s1: Shot = { a: 13.42, b: 16.55, draw: (g, t, k) => {
   drawPaper(g, t); const tc = twos(t), up = back(lin(tc, 13.42, 13.75), 1.4), open = tc < 14.35, sg = 10 * Math.sin(tc * 5);
   const f = host(t, open ? "smile" : "smug", open ? "relief_open" : "talkStern", { look: tc > 14.9 && tc < 15.7 ? -1 : 0, blink: undefined,
@@ -150,8 +152,8 @@ const b1: Shot = { a: 20.78, b: 24.42, draw: (g, t, k) => { // the best: effortl
   speedLines(g, t, 180, 0.45, "255,255,255", 13); vignette(g, 0.25);
 } };
 const JUMP = 25.55;
-const tux = (x: number, y: number, s: number, rot: number, opts: any, shades = false): Fig => ({ who: C.SUTTON_TUX, x, y, s, rot, opts: { mode: "stand", facing: 0.4, ...opts }, front: (p, L) => { C.tuxFront(p, L); if (shades) { const u = L.u, y0 = L.hc; for (const q of [-13, 15]) p.poly([[300 + (q - 11) * u, y0 - 7 * u], [300 + (q + 11) * u, y0 - 7 * u], [300 + (q + 8) * u, y0 + 7 * u], [300 + (q - 8) * u, y0 + 7 * u]], "#0c0c12", 3 * u); p.stroke([[300 - 34 * u, y0 - 6 * u], [300 + 38 * u, y0 - 6 * u]], 4 * u); p.stroke([[300 + 8 * u, y0 - 4 * u], [300 + 13 * u, y0 + 3 * u]], 2 * u, "#ffffff"); } } });
-const queenF = (x: number, y: number, s: number, rot: number, opts: any, flap: number): Fig => ({ who: C.QUEEN, x, y, s, rot, opts: { mode: "stand", ...opts }, front: (p, L) => { C.pearls(p, L); C.wig(p, L, flap); } });
+export const tux = (x: number, y: number, s: number, rot: number, opts: any, shades = false): Fig => ({ who: C.SUTTON_TUX, x, y, s, rot, opts: { mode: "stand", facing: 0.4, ...opts }, front: (p, L) => { C.tuxFront(p, L); if (shades) { const u = L.u, y0 = L.hc; for (const q of [-13, 15]) p.poly([[300 + (q - 11) * u, y0 - 7 * u], [300 + (q + 11) * u, y0 - 7 * u], [300 + (q + 8) * u, y0 + 7 * u], [300 + (q - 8) * u, y0 + 7 * u]], "#0c0c12", 3 * u); p.stroke([[300 - 34 * u, y0 - 6 * u], [300 + 38 * u, y0 - 6 * u]], 4 * u); p.stroke([[300 + 8 * u, y0 - 4 * u], [300 + 13 * u, y0 + 3 * u]], 2 * u, "#ffffff"); } } });
+export const queenF = (x: number, y: number, s: number, rot: number, opts: any, flap: number): Fig => ({ who: C.QUEEN, x, y, s, rot, opts: { mode: "stand", ...opts }, front: (p, L) => { C.pearls(p, L); C.wig(p, L, flap); } });
 const b2: Shot = { a: 24.42, b: 26.75, draw: (g, t) => {
   const push = ease(lin(t, 25.2, 26.7)), cam: Cam = { cx: 960 + 60 * push, cy: 545, z: 1.1 + 0.14 * push, r: 1.2 * Math.sin(t * 2.1) }; drawPlate(g, "raw0", cam);
   const tc = twos(t), j = clamp((tc - JUMP) / 0.62), pre = lin(tc, JUMP - 0.22, JUMP - 0.06);
@@ -176,8 +178,8 @@ const b4: Shot = { a: 29.38, b: 31.88, draw: (g, t, k) => {
   const Q = queenF(1260 + wob(4), 900 - 900 * drop + wob(5), 0.68, 3 * noise1(tc, 6), { expr: tc < 30.45 ? "locked" : W2 ? "smile_closed" : "plain", facing: -0.3, look: -0.4, arms: [{ hand: [150, 560], item: C.handbag(), bend: 0.4 }, W2 ? { hand: [545 + 26 * wv, 330], bend: 0.6 } : { hand: [430, 600], bend: 0.5 }] }, 1 + 0.3 * Math.sin(tc * 40));
   figLayer(g, [S, Q], NIGHT, { cx: mixN(960, 1260, pin), cy: mixN(560, 430, pin), z: mixN(1, 1.95, pin) + 0.05 * k, r: 2 * Math.sin(t * 2) }); camFlashes(g, t, 5, 19, [500, 600, 1500, 950]); vignette(g, 0.5);
 } };
-const PEAK: [number, number] = [862, 730], EJ = 34.15;
-const wingFig = (x: number, y: number, s: number, rot: number, opts: any): Fig => ({ who: C.SUTTON_WING, x, y, s, rot, opts: { mode: "stand", facing: 0.4, ...opts }, front: (p, L) => C.helmet(p, L, "#1c1c22", "#d4262c") });
+export const PEAK: [number, number] = [862, 730], EJ = 34.15;
+export const wingFig = (x: number, y: number, s: number, rot: number, opts: any): Fig => ({ who: C.SUTTON_WING, x, y, s, rot, opts: { mode: "stand", facing: 0.4, ...opts }, front: (p, L) => C.helmet(p, L, "#1c1c22", "#d4262c") });
 const b5: Shot = { a: 31.88, b: 35.0, draw: (g, t, k) => { // alone on the summit, then off
   const cam: Cam = { cx: mixN(870, 985, k), cy: mixN(640, 600, ease(k)), z: 1.9 - 0.6 * ease(lin(t, 33.6, 35)) }; drawPlate(g, "raw4", cam, { crop: SUMMIT });
   g.save(); applyCam(g, cam); const tc = twos(t), j = tc - EJ, pre = lin(tc, EJ - 0.26, EJ - 0.08);
@@ -191,7 +193,7 @@ const b5b: Shot = { a: 35.0, b: 36.15, draw: (g, t, k) => { // gliding for minut
   const p = new Pen(g); for (let i = 0; i < 3; i++) { const bx = 720 + 640 * k + i * 95, by = 660 + 120 * k + (i % 2) * 44, f = 18 * Math.sin(tc * 15 + i); p.stroke([[bx - 34, by - f], [bx, by], [bx + 34, by - f]], 7); } // birds he overtakes
   speedLines(g, t, 185, 0.3, "255,255,255", 5); vignette(g, 0.22);
 } };
-const pals: C.Who[] = [{ role: "npc", seed: 611, o: { jacket: "#3f8f5a", pants: "#3b3f52", boots: "#3a2a22", hat: "hair", hair: "#b5622a", skin: "#f1c8ac" } }, { role: "npc", seed: 622, o: { jacket: "#e0a030", pants: "#2f3a5a", boots: "#2a2a30", hat: "knit", knit: "#3b5b9a", skin: "#c99067", build: "stout" } }, { role: "npc", seed: 633, o: { jacket: "#7b5ac9", pants: "#3b3f52", boots: "#2a2a30", hat: "hair", hair: "#2a1d18", long: "#2a1d18", lashes: true, skin: "#ecd0b6" } }] as any;
+export const pals: C.Who[] = [{ role: "npc", seed: 611, o: { jacket: "#3f8f5a", pants: "#3b3f52", boots: "#3a2a22", hat: "hair", hair: "#b5622a", skin: "#f1c8ac" } }, { role: "npc", seed: 622, o: { jacket: "#e0a030", pants: "#2f3a5a", boots: "#2a2a30", hat: "knit", knit: "#3b5b9a", skin: "#c99067", build: "stout" } }, { role: "npc", seed: 633, o: { jacket: "#7b5ac9", pants: "#3b3f52", boots: "#2a2a30", hat: "hair", hair: "#2a1d18", long: "#2a1d18", lashes: true, skin: "#ecd0b6" } }] as any;
 const LAND = 36.62;
 const b5c: Shot = { a: 36.15, b: 37.98, draw: (g, t, k) => {
   const d = t - LAND, sh = d > 0 ? 10 * Math.exp(-d * 8) : 0, cam: Cam = { cx: 960, cy: 555 + sh * noise1(t * 60, 1), z: 1.05 + 0.05 * k }; drawPlate(g, "raw3", cam, { crop: SLOPE }); const tc = twos(t), fall = lin(tc, 36.15, LAND), after = tc >= LAND;
@@ -229,8 +231,8 @@ const b7: Shot = { a: 42.66, b: 46.65, draw: (g, t, k) => { // date + place, the
   const hx = mixN(-200, 1330, easeOut(lin(t, 43.0, 46.9)) * 0.6 + 0.4 * lin(t, 43.0, 46.9)), hy = 520 - 180 * lin(t, 43, 46.9) + 8 * Math.sin(t * 3); heli(g, hx, hy, 440, -4 + 1.5 * Math.sin(t * 2), t);
   drawStamp(g, "AUG 14, 2013", "MARTIGNY · SWISS ALPS", t - 43.0, lin(t, 46.45, 46.65)); vignette(g, 0.22);
 } };
-const DOOR: [number, number] = [0.585, 0.68], AR = 1360 / 2048;
-const heli = (g: G, x: number, y: number, w: number, rot: number, t: number) => { drawCutout(g, "raw5", x, y, w, rot); // spinning rotor shimmer over the still blades
+export const DOOR: [number, number] = [0.585, 0.68], AR = 1360 / 2048;
+export const heli = (g: G, x: number, y: number, w: number, rot: number, t: number) => { drawCutout(g, "raw5", x, y, w, rot); // spinning rotor shimmer over the still blades
   g.save(); g.translate(x, y); g.rotate(rad(rot)); g.globalAlpha = 0.16 + 0.1 * Math.sin(t * 90); g.fillStyle = "#20242c"; g.beginPath(); g.ellipse(0.076 * w, -0.315 * w * 1.0, 0.47 * w * Math.abs(Math.cos(t * 37)) + 0.05 * w, 0.022 * w, 0, 0, 7); g.fill(); g.restore(); };
 const b8: Shot = { a: 46.65, b: 48.84, draw: (g, t, k) => { // on the sill, legs dangling, not a worry
   drawPlate(g, "raw4", { cx: 900 + 120 * k, cy: 560, z: 1.35 }); const tc = twos(t), hw = 3000, rot = -2 + Math.sin(t * 1.6), bob = 12 * Math.sin(t * 2.6);
@@ -253,10 +255,10 @@ const b9: Shot = { a: 48.84, b: 54.3, draw: (g, t, k) => { // both out of the do
   g.restore(); speedLines(g, t, 200, 0.2 + 0.4 * lin(t, 51, 52), "255,255,255", 13); vignette(g, 0.25); flash(g, lin(t, 54.05, 54.3), "#000");
 } };
 
-const SHOTS: Shot[] = [h1, h1b, h1c, h2a, h2b, h3a, h3b, h3c, s1, s2, title, b1, b2, b3, b4, b5, b5b, b5c, b6, b7, b8, b9];
-const meter = (g: G, t: number) => {
+export const SHOTS1: Shot[] = [h1, h1b, h1c, h2a, h2b, h3a, h3b, h3c, s1, s2, title, b1, b2, b3, b4, b5, b5b, b5c, b6, b7, b8, b9];
+export const meter = (g: G, t: number) => {
   const jolts = [HIT, ...HITS, 11.05, 12.12].reduce((m, h) => t >= h ? Math.max(m, 13 * Math.exp(-(t - h) * 5)) : m, 0), T = 19.42;
   if (t < T) { const er = t > WORSE - 0.05 && t < 19.12; drawVolcano(g, er ? 3 : 0, t, { jolt: er ? 5 : jolts, label: false, s: er ? 1.08 + 0.35 * back(lin(t, WORSE - 0.05, WORSE + 0.2)) : 1.08, pop: er ? lin(t, WORSE, WORSE + 0.3) : 0 }); }
   else drawVolcano(g, 1, t, { pop: lin(t, T, T + 0.32), jolt: 6 * Math.exp(-(t - T) * 5) });
 };
-export const frame = (g: G, t: number) => { const s = SHOTS.find((x) => t >= x.a && t < x.b) ?? SHOTS[SHOTS.length - 1]; g.save(); s.draw(g, t, clamp((t - s.a) / (s.b - s.a))); g.restore(); if (t < 54.05) meter(g, t); grain(g, t, 0.05); };
+export const frame = (g: G, t: number) => { const s = SHOTS1.find((x) => t >= x.a && t < x.b) ?? SHOTS1[SHOTS1.length - 1]; g.save(); s.draw(g, t, clamp((t - s.a) / (s.b - s.a))); g.restore(); if (t < 54.05) meter(g, t); grain(g, t, 0.05); };

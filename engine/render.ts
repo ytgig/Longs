@@ -17,11 +17,11 @@ const [, , sceneName, plateDir, fbDir, out, stills, envPath] = process.argv;
     for (const ts of stills.split(",")) { draw(parseFloat(ts)); writeFileSync(`${out}_${ts}.jpg`, cv.toBuffer("image/jpeg", 85)); }
     return;
   }
-  const N = Math.round(S.DURATION * FPS);
+  const [r0, r1] = (process.env.RANGE ?? `0,${S.DURATION}`).split(",").map(Number), F0 = Math.round(r0 * FPS), N = Math.round(r1 * FPS); // RANGE=a,b seconds: one chunk
   const ff = spawn("ffmpeg", ["-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", `${W}x${H}`, "-r", `${FPS}`, "-i", "-",
     "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out], { stdio: ["pipe", "inherit", "inherit"] });
   const t0 = Date.now();
-  for (let f = 0; f < N; f++) {
+  for (let f = F0; f < N; f++) {
     draw(f / FPS);
     const buf = g.getImageData(0, 0, W, H).data;
     if (!ff.stdin.write(Buffer.from(buf.buffer, buf.byteOffset, buf.byteLength))) await new Promise((r) => ff.stdin.once("drain", r));
