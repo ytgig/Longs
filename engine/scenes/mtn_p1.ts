@@ -5,6 +5,7 @@ import { applyCam, G, W, H, Fig, Cam, clamp, lin, ease, easeOut, easeIn, back, k
   drawTitle, drawStamp, drawPaper, flash, vignette, grain, speedLines, snowFx, camFlashes, burst, shockLines, grade, desat, mixN } from "../lib";
 import { flyer, RED, GREY, puff, boom, blurPlate, ledge, pelvis, pow } from "../flyer";
 import { drawVolcano } from "../volcano";
+import { hurt, HITANG } from "../props";
 
 export const DURATION = 54.3;
 export const PLATES = ["raw0", "raw1", "raw2", "raw3", "raw4", "raw5"];
@@ -65,9 +66,9 @@ const h2b: Shot = { a: 5.55, b: 9.22, draw: (g, t) => { // inside the slide: thr
   const L = (h: number, i: number) => { const d = t - h; if (d < -0.42 || d > 0.5) return; const oy = d < 0 ? -d * 1900 : -d * 1500, left = i % 2 === 0; const P: P2[] = left ? [[-60, 860], [220, 800], [520, 870], [800, 800], [1060, 880], [1240, 850], [1330, 1010], [1220, 1830], [-60, 1830]] : [[1980, 820], [1700, 790], [1420, 870], [1100, 810], [860, 880], [700, 860], [600, 1020], [720, 1830], [1980, 1830]];
     ledge(g, "raw1", CLIFF, P, 0, oy, 2.4); g.save(); g.translate(0, oy); g.strokeStyle = "rgba(245,250,255,0.95)"; g.lineWidth = 26; g.lineJoin = "round"; g.beginPath(); P.slice(0, 6).forEach(([x, y], j) => j ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); g.restore(); };
   HITS.forEach(L);
-  const tc = twos(t), sn = tc - last, rot = (seg * 137 + sd * 330 * easeOut(clamp(sn / 0.9)) + 40 * sn), sq = seg && since < 0.1 ? 0.78 : 1;
+  const tc = twos(t), sn = tc - last, from = seg ? HITANG[seg - 1] : HITANG[0] - sd * 330, dl0 = (((HITANG[seg] - from) * sd) % 360 + 360) % 360, rot = from + sd * (dl0 < 150 ? dl0 + 360 : dl0) * clamp(sn / (next - last)), sq = seg && since < 0.1 ? 0.78 : 1;
   const x = 960 + sd * 170 * Math.sin(clamp(kk) * Math.PI) , y = seg ? 700 - 330 * Math.sin(clamp(kk) * Math.PI) : mixN(330, 700, easeIn(kk)), s = 0.72;
-  const f = balet(0, 325 * s, s, 0, since < 0.25 && seg ? "pained" : Math.floor(tc * 5) % 2 ? "shock" : "fear", [{ hand: [60 + 90 * noise1(tc * 9, 1), 300 + 160 * noise1(tc * 8, 2)], bend: 0.5 }, { hand: [540 + 90 * noise1(tc * 9, 3), 320 + 160 * noise1(tc * 8, 4)], bend: 0.5 }], 0.35 + 0.2 * noise1(tc * 6, 5));
+  const f = hurt(balet(0, 325 * s, s, 0, since < 0.25 && seg ? "pained" : Math.floor(tc * 5) % 2 ? "shock" : "fear", [{ hand: [60 + 90 * noise1(tc * 9, 1), 300 + 160 * noise1(tc * 8, 2)], bend: 0.5 }, { hand: [540 + 90 * noise1(tc * 9, 3), 320 + 160 * noise1(tc * 8, 4)], bend: 0.5 }], 0.35 + 0.2 * noise1(tc * 6, 5)), seg, ["#f3cf3e", "#2a9d96"]);
   g.save(); g.translate(x, y); g.scale(1 / sq, sq); g.rotate(rad(rot)); drawFig(g, f); g.restore();
   HITS.forEach((h, i) => { const d = t - h; if (d >= 0 && d < 0.8) { boom(g, "snow", 960, 850 - 700 * d, d, 0.8, -1, 11 + i); boom(g, "snow", 960, 850 - 700 * d, d, 0.7, 1, 31 + i); pow(g, 960, 820, lin(d, 0, 0.28), 1.25, 5 + i); if (d < 0.034) flash(g, 0.85); } });
   for (let i = 0; i < 14; i++) { const a = (t * 1.5 + rnd(32, i)) % 1; puff(g, "snow", (rnd(33, i) < 0.5 ? 0 : 1) * 1500 + rnd(34, i) * 420, 1450 - 2000 * a, 260, 0.75, i + 70, t); }
@@ -128,14 +129,14 @@ const s2: Shot = { a: 16.55, b: 19.12, draw: (g, t) => {
   drawPaper(g, t); const tc = twos(t), z = ease(lin(t, 16.6, 16.9)), er = t > WORSE - 0.05, sh = er ? 16 * Math.exp(-(t - WORSE) * 2.2) : 0;
   const f = host(t, er ? "gulp" : "smug", er ? "gulp" : "talkNervous", { look: er ? -1 : tc > 17.6 ? -0.6 : 0.2,
     arms: er ? [{ hand: [215, 330], bend: 0.7, front: true, over: true }, { hand: [385, 330], bend: 0.7, front: true, over: true }] : [{ hand: [330, 400], bend: 0.9, front: true }, { hand: [420, 690], bend: 0.7 }], tilt: er ? 7 : -7 * z }, 960, 1290);
+  if (t > WORSE + 0.12) { const fr = f.front!; f.front = (p, L) => { fr(p, L); C.onHead(p, L, () => { const px = 300, py = L.hc - L.b * 1.2 - 0.14 * L.a, q = p.g; // the pom-pom burns, the fire sits on it
+      for (let i = 0; i < 6; i++) { const a = (t * 1.3 + i / 6) % 1; q.globalAlpha = 1 - a; q.beginPath(); q.arc(px + 16 * Math.sin(i + t * 4), py - 50 - 135 * a, 9 + 23 * a, 0, 7); q.fillStyle = "#7a7270"; q.fill(); q.lineWidth = 3.6; q.strokeStyle = INK; q.stroke(); } q.globalAlpha = 1;
+      for (const [c, m] of [["#ff5a1c", 1], ["#ffc23a", 0.55]] as [string, number][]) { const w = 34 * m, F: P2[] = [[px - w, py + 8]]; for (let j = 0; j < 5; j++) { const xx = px - w + (j + 0.5) * (2 * w) / 5, hh = (50 + 22 * Math.sin(tc * 20 + j * 2) + 26 * (j === 2 ? 1 : 0)) * m; F.push([xx, py - hh]); if (j < 4) F.push([xx + w / 5, py - 16 * m]); } F.push([px + w, py + 8], [px + w * 0.6, py + 22 * m], [px - w * 0.6, py + 22 * m]); p.poly(F, c, m === 1 ? 5 : 0); } }, true); }; }
   const cam: Cam = { cx: 960 + sh * noise1(t * 60, 1), cy: mixN(555, 440, z) + sh * noise1(t * 60, 5), z: mixN(1.05, 1.42, z) + 0.03 * lin(t, 16.9, 19) };
   figLayer(g, [f], undefined, cam);
-  if (er) { g.save(); applyCam(g, cam); // a lava bomb lands on the pom-pom: it burns
-    const L = C.layout(C.HOST, 0), px = 960 + 30, py = 1290 + (L.hc - L.b * 1.2 - 975) * 1.12 - 18, k = t - WORSE - 0.12;
-    if (k < 0) { const q = 1 + k / 0.17; g.fillStyle = "#ff7a1c"; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.arc(mixN(330, px, q), mixN(230, py, q) - 140 * Math.sin(q * Math.PI), 20, 0, 7); g.fill(); g.stroke(); }
-    else { for (let i = 0; i < 6; i++) { const a = (t * 1.3 + i / 6) % 1; g.globalAlpha = 1 - a; g.beginPath(); g.arc(px + 18 * Math.sin(i + t * 4), py - 40 - 150 * a, 10 + 26 * a, 0, 7); g.fillStyle = "#7a7270"; g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke(); } g.globalAlpha = 1;
-      for (const [c, m] of [["#ff5a1c", 1], ["#ffc23a", 0.55]] as [string, number][]) { g.beginPath(); g.moveTo(px - 34 * m, py + 14); for (let j = 0; j < 5; j++) { const xx = px - 34 * m + (j + 0.5) * 13.6 * m, hh = (52 + 26 * Math.sin(tc * 20 + j * 2)) * m; g.lineTo(xx, py - hh); g.lineTo(xx + 6.8 * m, py - 14 * m); } g.lineTo(px + 34 * m, py + 14); g.closePath(); g.fillStyle = c; g.fill(); if (m === 1) { g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); } } }
-    g.restore(); grade(g, "#ff3a1a", 0.22 * (0.7 + 0.3 * Math.sin(t * 20)), "multiply"); }
+  if (er) { const k = t - WORSE - 0.12; if (k < 0) { g.save(); applyCam(g, cam); const L = C.layout(C.HOST, 0), px = 960 + 30, py = 1290 + (L.hc - L.b * 1.2 - 975) * 1.12, q = 1 + k / 0.17; // a lava bomb flies onto the pom-pom
+      g.fillStyle = "#ff7a1c"; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.arc(mixN(330, px, q), mixN(230, py, q) - 140 * Math.sin(q * Math.PI), 20, 0, 7); g.fill(); g.stroke(); g.restore(); }
+    grade(g, "#ff3a1a", 0.22 * (0.7 + 0.3 * Math.sin(t * 20)), "multiply"); }
 } };
 const title: Shot = { a: 19.12, b: 20.78, draw: (g, t) => {
   drawPlate(g, "raw4", { cx: 960, cy: 540, z: 1.08 + 0.05 * (t - 19.1) }, { filter: "blur(9px) brightness(0.38)" }); g.fillStyle = "rgba(10,6,14,0.35)"; g.fillRect(0, 0, W, H);
@@ -143,7 +144,7 @@ const title: Shot = { a: 19.12, b: 20.78, draw: (g, t) => {
 
 // ===== SUTTON: the normal =====
 const b1: Shot = { a: 20.78, b: 24.42, draw: (g, t, k) => { // the best: effortless barrel roll while two rookies struggle
-  drawPlate(g, "raw4", { cx: 760 + 420 * k, cy: 470 + 40 * k, z: 1.32 }); const tc = twos(t);
+  drawPlate(g, "raw11", { cx: 760 + 420 * k, cy: 470 + 40 * k, z: 1.32 }); const tc = twos(t);
   const roll = easeOut(lin(tc, 22.35, 23.15)) * 360;
   flyer(g, { suit: { ...GREY, cam: false }, x: 470 + 60 * noise1(tc * 1.7, 2) - 120 * k, y: 300 + 50 * noise1(tc * 2.2, 5), s: 0.58, rot: 24 * noise1(tc * 3, 1), t: tc, expr: "fear", flail: 1, flap: 2 });
   flyer(g, { suit: { ...GREY, col: "#c98a2e", seed: 540, cam: false }, x: 1600 - 120 * k, y: 890 + 60 * noise1(tc * 2, 8), s: 0.66, rot: 28 * noise1(tc * 2.7, 6), t: tc + 1, expr: "nervous", flail: 1, flap: 2 });
@@ -178,17 +179,17 @@ const b4: Shot = { a: 29.38, b: 31.88, draw: (g, t, k) => {
   const Q = queenF(1260 + wob(4), 900 - 900 * drop + wob(5), 0.68, 3 * noise1(tc, 6), { expr: tc < 30.45 ? "locked" : W2 ? "smile_closed" : "plain", facing: -0.3, look: -0.4, arms: [{ hand: [150, 560], item: C.handbag(), bend: 0.4 }, W2 ? { hand: [545 + 26 * wv, 330], bend: 0.6 } : { hand: [430, 600], bend: 0.5 }] }, 1 + 0.3 * Math.sin(tc * 40));
   figLayer(g, [S, Q], NIGHT, { cx: mixN(960, 1260, pin), cy: mixN(560, 430, pin), z: mixN(1, 1.95, pin) + 0.05 * k, r: 2 * Math.sin(t * 2) }); camFlashes(g, t, 5, 19, [500, 600, 1500, 950]); vignette(g, 0.5);
 } };
-export const PEAK: [number, number] = [862, 730], EJ = 34.15;
+export const PEAK: [number, number] = [590, 262], EJ = 34.15;
 export const wingFig = (x: number, y: number, s: number, rot: number, opts: any): Fig => ({ who: C.SUTTON_WING, x, y, s, rot, opts: { mode: "stand", facing: 0.4, ...opts }, front: (p, L) => C.helmet(p, L, "#1c1c22", "#d4262c") });
 const b5: Shot = { a: 31.88, b: 35.0, draw: (g, t, k) => { // alone on the summit, then off
-  const cam: Cam = { cx: mixN(870, 985, k), cy: mixN(640, 600, ease(k)), z: 1.9 - 0.6 * ease(lin(t, 33.6, 35)) }; drawPlate(g, "raw4", cam, { crop: SUMMIT });
+  const cam: Cam = { cx: mixN(680, 900, ease(k)), cy: mixN(300, 452, ease(lin(t, 33.4, 35))), z: 1.9 - 0.58 * ease(lin(t, 33.4, 35)) }; drawPlate(g, "raw12", cam, { crop: [0, 0, 0.5, 0.5] });
   g.save(); applyCam(g, cam); const tc = twos(t), j = tc - EJ, pre = lin(tc, EJ - 0.26, EJ - 0.08);
   if (j < 0.18) { const up = clamp(j / 0.18); drawFig(g, { ...wingFig(PEAK[0] + 10 + 70 * up, PEAK[1] - 40 * up, 0.27, 18 * up, { expr: tc < 32.9 ? "calm" : tc < 33.6 ? "plain" : "stern", look: tc < 33.6 ? 0.2 : 1, crouch: 0.45 * pre * (1 - up), blink: tc > 32.6 && tc < 32.7 ? 1 : 0, arms: tc < 33.0 ? [{ hand: [170, 640], bend: 0.7 }, { hand: [430, 640], bend: 0.7 }] : tc < EJ - 0.26 ? [{ hand: [250, 170], bend: 0.7, front: true, over: true }, { hand: [350, 170], bend: 0.7, front: true, over: true }] : [{ hand: [40, 560 - 300 * up], bend: 0.2 }, { hand: [560, 560 - 300 * up], bend: 0.2 }] }), shadow: j < 0 ? 0.9 : 0 }); }
   else { const q = j - 0.18; flyer(g, { suit: RED, x: PEAK[0] + 90 + 560 * q, y: PEAK[1] - 130 + 330 * q - 60 * q * q, s: 0.62 + 0.3 * q, rot: 40 - 34 * lin(q, 0, 0.55), t: tc, expr: "grin", spread: lin(q, 0, 0.18) }); }
   g.restore(); snowFx(g, t, 50, 420, 9, 0.7); vignette(g, 0.25);
 } };
 const b5b: Shot = { a: 35.0, b: 36.15, draw: (g, t, k) => { // gliding for minutes over the valley
-  drawPlate(g, "raw3", { cx: 820 + 260 * k, cy: 500, z: 1.3 }); const tc = twos(t);
+  drawPlate(g, "raw12", { cx: 820 + 260 * k, cy: 520, z: 1.3 }); const tc = twos(t);
   flyer(g, { suit: RED, x: 480 + 700 * k, y: 420 + 130 * k + 16 * Math.sin(tc * 4), s: 0.95, rot: 7 + 3 * noise1(tc * 2, 1), t: tc, expr: "smile_closed", flap: 0.8 });
   const p = new Pen(g); for (let i = 0; i < 3; i++) { const bx = 720 + 640 * k + i * 95, by = 660 + 120 * k + (i % 2) * 44, f = 18 * Math.sin(tc * 15 + i); p.stroke([[bx - 34, by - f], [bx, by], [bx + 34, by - f]], 7); } // birds he overtakes
   speedLines(g, t, 185, 0.3, "255,255,255", 5); vignette(g, 0.22);
@@ -196,7 +197,7 @@ const b5b: Shot = { a: 35.0, b: 36.15, draw: (g, t, k) => { // gliding for minut
 export const pals: C.Who[] = [{ role: "npc", seed: 611, o: { jacket: "#3f8f5a", pants: "#3b3f52", boots: "#3a2a22", hat: "hair", hair: "#b5622a", skin: "#f1c8ac" } }, { role: "npc", seed: 622, o: { jacket: "#e0a030", pants: "#2f3a5a", boots: "#2a2a30", hat: "knit", knit: "#3b5b9a", skin: "#c99067", build: "stout" } }, { role: "npc", seed: 633, o: { jacket: "#7b5ac9", pants: "#3b3f52", boots: "#2a2a30", hat: "hair", hair: "#2a1d18", long: "#2a1d18", lashes: true, skin: "#ecd0b6" } }] as any;
 const LAND = 36.62;
 const b5c: Shot = { a: 36.15, b: 37.98, draw: (g, t, k) => {
-  const d = t - LAND, sh = d > 0 ? 10 * Math.exp(-d * 8) : 0, cam: Cam = { cx: 960, cy: 555 + sh * noise1(t * 60, 1), z: 1.05 + 0.05 * k }; drawPlate(g, "raw3", cam, { crop: SLOPE }); const tc = twos(t), fall = lin(tc, 36.15, LAND), after = tc >= LAND;
+  const d = t - LAND, sh = d > 0 ? 10 * Math.exp(-d * 8) : 0, cam: Cam = { cx: 960, cy: 555 + sh * noise1(t * 60, 1), z: 1.05 + 0.05 * k }; drawPlate(g, "raw13", cam); const tc = twos(t), fall = lin(tc, 36.15, LAND), after = tc >= LAND;
   const ch = canopyY(tc); g.save(); applyCam(g, cam);
   { const a = lin(t, LAND, LAND + 0.8), x = 1010 + 260 * a, y = ch + 560 * a; const p = new Pen(g); g.save(); g.translate(x, y); g.rotate(0.5 * a); g.scale(1, 1 - 0.6 * a); // canopy, folding behind him after touchdown
     const top: P2[] = [], bot: P2[] = []; for (let i = 0; i <= 12; i++) { const q = i / 12 - 0.5; top.push([q * 620, -130 + 330 * q * q]); bot.unshift([q * 560, -50 + 330 * q * q + (i % 2 ? 12 : 0)]); }
@@ -209,19 +210,20 @@ const b5c: Shot = { a: 36.15, b: 37.98, draw: (g, t, k) => {
   figLayer(g, [P(pals[0], 330, 800, 0, 0.4), P(pals[1], 610, 930, 1, 0.4), P(pals[2], 1420, 1010, 2, -0.4), S], SUN, cam); if (d > 0) boom(g, "dust", 960, 985, d, 0.2, -1, 9); vignette(g, 0.2);
 } };
 const canopyY = (t: number) => t >= LAND ? 390 : 390 - 620 * (1 - lin(t, 36.15, LAND));
-const cup = (p: Pen, h0: P2, u: number) => { const g = p.g as any, h: P2 = [0, 0]; g.save(); g.translate(h0[0] + 6, h0[1] - 4); g.scale(1.45, 1.45); p.poly([[h[0] - 20, h[1] - 40], [h[0] + 20, h[1] - 40], [h[0] + 14, h[1] - 4], [h[0] - 14, h[1] - 4]], "#ffffff", 4.5); p.arc(h[0] - 24, h[1] - 24, 9, 9, 90, 270, 4.5, INK); p.poly([[h[0] - 28, h[1] - 2], [h[0] + 28, h[1] - 2], [h[0] + 18, h[1] + 6], [h[0] - 18, h[1] + 6]], "#cfe0ee", 4); p.ell(h[0], h[1] - 40, 18, 4, "#8a4a1e", 3); g.restore(); };
+const cup = (rot: number) => (p: Pen, h: P2, u: number) => { const g = p.g; g.save(); g.translate(h[0], h[1]); g.rotate(rad(rot)); g.scale(1.45, 1.45); p.arc(-8, 0, 11, 12, -90, 90, 9, INK); p.arc(-8, 0, 11, 12, -90, 90, 4, "#ffffff"); p.poly([[-52, -22], [-8, -22], [-13, 20], [-47, 20]], "#ffffff", 4.5); p.poly([[-49, -4], [-10.5, -4], [-11.5, 5], [-48.5, 5]], "#d4262c", 0); p.ell(-30, -22, 22, 5, "#7a3f18", 4); g.restore(); };
 const b6: Shot = { a: 37.98, b: 42.66, draw: (g, t, k) => { // a few feet above the rocks: tea time
   const tc = twos(t), z = ease(lin(t, 41.2, 41.5));
-  const cam: Cam = { cx: 960 - 520 + 1040 * ((t - 37.98) / 4.68), cy: 640, z: 2.15 }; blurPlate(g, "raw4", cam, 230, 0, RIDGE, 6);
+  const cam: Cam = { cx: 960 - 520 + 1040 * ((t - 37.98) / 4.68), cy: 640, z: 2.15 }; blurPlate(g, "raw12", cam, 230, 0, [0.0, 0.1, 0.9, 1.0], 6);
   // near rocks rushing right under his belly
   const off = (t * 2300) % 1900;
   const P: P2[] = [[0, 900], [180, 850], [330, 905], [520, 830], [700, 890], [900, 800], [1080, 880], [1260, 845], [1500, 905], [1700, 822], [1900, 880], [2120, 846], [2400, 900], [2400, 1300], [0, 1300]];
   const tea = tc > 40.1, y = 545 + 20 * Math.sin(tc * 3);
   g.save(); if (z) { g.translate(1000, 470); g.scale(1 + 0.45 * z, 1 + 0.45 * z); g.translate(-1000, -470 - 40 * z); }
-  for (const o of [-off, 1900 - off, 3800 - off]) ledge(g, "raw4", ROCK, P.map(([x, y]) => [x * 1900 / 2400, y] as P2), o, 20);
+  for (const o of [-off, 1900 - off, 3800 - off]) ledge(g, "raw12", [0.06, 0.3, 0.2, 0.62], P.map(([x, y]) => [x * 1900 / 2400, y] as P2), o, 20);
   g.save(); g.globalAlpha = 0.35; g.fillStyle = "#120c18"; g.beginPath(); g.ellipse(860, 905, 330, 22, 0, 0, 7); g.fill(); g.restore();
-  const sip = tea && (tc % 1.5) < 0.65, near: P2 | undefined = tea ? (sip ? [96, 40] : [112, 92]) : undefined;
-  flyer(g, { suit: RED, x: 990, y, s: 1.45, rot: 2 + 2.5 * noise1(tc * 1.4, 1), t: tc, near, item: tea ? cup : undefined, expr: tc < 39 ? "calm" : tc < 40.1 ? "locked" : sip ? "whistle" : "smile_closed", look: tc < 39 ? 0.8 : 0.2, blink: tc > 38.9 && tc < 39.05 ? 1 : 0 });
+  // a sip: the hand comes up until the rim touches his lips, the mug tips, then it goes back down
+  const cy2 = (tc - 40.1) % 1.3, sq = tea ? ease(lin(cy2, 0.12, 0.36)) * (1 - ease(lin(cy2, 0.92, 1.14))) : 0, near: P2 | undefined = tea ? [mixN(128, 97, sq), mixN(84, 4, sq)] : undefined;
+  flyer(g, { suit: RED, x: 990, y, s: 1.45, rot: 2 + 2.5 * noise1(tc * 1.4, 1), t: tc, near, inFront: tea, item: tea ? cup(mixN(4, -30, sq)) : undefined, expr: tc < 39 ? "calm" : tc < 40.1 ? "locked" : sq > 0.6 ? "whistle" : "smile_closed", look: tc < 39 ? 0.8 : 0.2, blink: (tc > 38.9 && tc < 39.05) || sq > 0.95 ? 1 : 0 });
   if (tea) for (let i = 0; i < 3; i++) { const a = (t * 1.2 + i / 3) % 1; g.globalAlpha = 0.7 * (1 - a); g.strokeStyle = "#fff"; g.lineWidth = 6; g.lineCap = "round"; g.beginPath(); g.moveTo(1090 - 170 * a, y + 40 - 50 * a); g.lineTo(1050 - 190 * a, y + 34 - 60 * a); g.stroke(); } g.globalAlpha = 1;
   for (let i = 0; i < 10; i++) { const a = (t * 2.6 + rnd(8, i)) % 1; puff(g, "dust", 900 - 1100 * a, 890 - 60 * a * rnd(9, i), 30 + 70 * a, 0.5 * (1 - a), i); }
   g.restore(); speedLines(g, t, 180, 0.7 * (1 - 0.6 * z), "255,255,255", 13); vignette(g, 0.3);

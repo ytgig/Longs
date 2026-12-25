@@ -14,7 +14,12 @@ export const layout = (w: Who, crouch = 0) => {
   const Ta = ((Bd.tw / 2) * 2 * H.a) / 1.06;
   return { HH, u, torsoBot, chin, hc, a: H.a, b: H.b, Ta, sh: (s: number): P2 => [300 + s * 0.85 * Ta, chin + 0.12 * HH] };
 };
-export type Lay = ReturnType<typeof layout>;
+export type Lay = ReturnType<typeof layout> & { facing?: number; hrot?: number; tilt?: number; pinned?: boolean };
+/** run a head extra in the head's own frame: it keeps its place on the face whatever the lean, turn or crouch.
+ *  (L from drawFig is `pinned`; a loose prop with a hand-made L is drawn as is.) */
+export const onHead = (p: Pen, L: Lay, f: () => void, skull = false) => { const g = p.g; g.save();
+  if (L.tilt) { g.translate(300, L.chin); g.rotate(L.tilt); g.translate(-300, -L.chin); }
+  if (skull && L.hrot) { g.translate(300, L.hc); g.rotate(L.hrot); g.translate(-300, -L.hc); } f(); g.restore(); };
 
 // ---------------- the cast ----------------
 /** #3 the wingsuit pilot: dark hair, the Bond tux at the 2012 stunt; the red wingsuit + helmet in the Alps */
@@ -64,26 +69,32 @@ export const trophy = (p: Pen, h: P2, u: number) => {
   p.shadedFill(cup, gold, dk, -2.1, 30 * u); p.poly(cup, null, 2.4 * u);
   p.stroke([[x - 14 * u, y - 36 * u], [x - 12 * u, y - 16 * u]], 3 * u, "#fff3c0");
 };
-/** a white race helmet (dome over the crown) with a red stripe */
-export const helmet = (p: Pen, L: Lay, col = "#f2f3f6", stripe = "#cf2a2f") => {
-  const { a, b, hc, u } = L;
-  const dome: P2[] = [...ellPts(300, hc - 0.02 * b, a * 1.07, b * 1.02, 180, 360, 0, 40), [300 + a * 1.07, hc + 0.1 * b], [300 - a * 1.07, hc + 0.1 * b]];
-  p.shadedFill(dome, col, mul(col, [0.78, 0.8, 0.88]), -2.1, a); p.poly(dome, null, 4.5 * u);
-  p.stroke(ellPts(300, hc - 0.02 * b, a * 0.2, b * 1.0, 200, 340, 0, 16), 9 * u, stripe);
-};
-export const pompom = (p: Pen, L: Lay, col = "#f2711c") => {
+/** a race helmet: shell over the crown and ears, an open face (eyes and mouth stay visible), a stripe along the middle */
+export const helmet = (p: Pen, L: Lay, col = "#f2f3f6", stripe = "#cf2a2f", crack = 0) => onHead(p, L, () => {
+  const { a, b, hc, u } = L, fx = 300 + 6 * u * (L.pinned ? L.facing ?? 0 : 0), rim = hc - 0.5 * b, low = hc + 0.3 * b;
+  const outer = ellPts(300, hc - 0.02 * b, a * 1.1, b * 1.1, 163, 377, 0, 44); // left ear, over the crown, right ear
+  const inner: P2[] = []; for (let i = 0; i <= 24; i++) { const q = -1 + (2 * i) / 24, x = fx - q * 0.86 * a; inner.push([x, rim + (low - rim) * Math.abs(q) ** 3.4]); } // the face opening, right to left
+  if (!L.pinned) p.poly([[300 - 0.86 * a, low], ...inner.slice().reverse(), [300 + 0.86 * a, low]], "#2a2630", 0); // empty: dark inside
+  const shell: P2[] = [...outer, ...inner];
+  p.shadedFill(shell, col, mul(col, [0.78, 0.8, 0.88]), -2.1, a); p.poly(shell, null, 4.2 * u);
+  const top = hc - 1.12 * b; p.poly([[300 - 5 * u, top + 1.5 * u], [300 + 5 * u, top + 1.5 * u], [fx + 6 * u, rim - 2.5 * u], [fx - 6 * u, rim - 2.5 * u]], stripe, 0);
+  p.stroke(inner.filter((_, i) => i > 3 && i < 21), 3.4 * u, "#2a2630"); // padded rim
+  for (let c = 0; c < crack; c++) { const x0 = 300 + [-0.42, 0.34, -0.72][c] * a, y0 = hc - [0.98, 1.0, 0.72][c] * b, d = [1, -1, 1][c]; p.stroke([[x0, y0], [x0 + 5 * u * d, y0 + 9 * u], [x0 - 3 * u * d, y0 + 15 * u], [x0 + 6 * u * d, y0 + 24 * u], [x0 + 1 * u * d, y0 + 31 * u]], 2.8 * u); }
+}, true);
+export const pompom = (p: Pen, L: Lay, col = "#f2711c") => onHead(p, L, () => {
   const { a, b, hc, u } = L, cy = hc - b * 1.2;
   p.ell(300, cy, 0.3 * a, 0.27 * a, col, 4 * u);
   for (let i = 0; i < 9; i++) { const an = (i / 9) * Math.PI * 2; p.stroke([[300 + Math.cos(an) * 0.12 * a, cy + Math.sin(an) * 0.1 * a], [300 + Math.cos(an) * 0.24 * a, cy + Math.sin(an) * 0.21 * a]], 1.6 * u, shade(col, 0.78)); }
-};
-export const bandaid = (p: Pen, L: Lay, facing = 0) => {
-  const { a, b, hc, u } = L, x = 300 + 0.42 * a + 8 * u * facing, y = hc + 0.32 * b;
+}, true);
+/** the band-aid on his right cheek: moves with the face when he turns, never over the mouth, always inside the head */
+export const bandaid = (p: Pen, L: Lay, _facing = 0) => onHead(p, L, () => {
+  const { hc, u } = L, x = 300 + 29 * u + 6 * u * (L.facing ?? _facing), y = hc + 15 * u;
   const g = p.g; g.save(); g.translate(x, y); g.rotate(-0.5); g.translate(-x, -y);
-  p.poly(rrect(x - 17 * u, y - 6 * u, x + 17 * u, y + 6 * u, 5.5 * u), "#f0c48e", 1.8 * u);
-  p.poly(rrect(x - 6 * u, y - 5 * u, x + 6 * u, y + 5 * u, 2 * u), "#e4ad74", 0);
-  for (const dx of [-12, 12]) for (const dy of [-2, 2]) p.dot(x + dx * u, y + dy * u, 0.9 * u, "#c98a54");
+  p.poly(rrect(x - 12.5 * u, y - 4.8 * u, x + 12.5 * u, y + 4.8 * u, 4.4 * u), "#f0c48e", 1.8 * u);
+  p.poly(rrect(x - 4.6 * u, y - 4 * u, x + 4.6 * u, y + 4 * u, 1.6 * u), "#e4ad74", 0);
+  for (const dx of [-9, 9]) for (const dy of [-1.7, 1.7]) p.dot(x + dx * u, y + dy * u, 0.8 * u, "#c98a54");
   g.restore();
-};
+});
 /** wingsuit membranes behind a spread-arm body: hand -> hip -> foot on each side (design units) */
 export const wings = (p: Pen, L: Lay, spread = 1, col = "#d4262c") => {
   const { u, chin, HH, torsoBot } = L;
@@ -107,7 +118,7 @@ export const skisFront = (p: Pen, L: Lay, col = "#1f2b4a") => {
   }
 };
 /** the Queen's big white wig: a cloud of curls over the crown and down the sides (drawn over the head) */
-export const wig = (p: Pen, L: Lay, flap = 0) => {
+export const wig = (p: Pen, L: Lay, flap = 0) => onHead(p, L, () => {
   const { a, b, hc, u } = L;
   for (let i = 0; i < 15; i++) {
     const t = i / 14, an = Math.PI * (1.05 + 0.9 * t), rr = (0.24 + 0.06 * Math.sin(i * 2.3)) * a;
@@ -116,5 +127,5 @@ export const wig = (p: Pen, L: Lay, flap = 0) => {
   }
   for (const s of [-1, 1]) for (let k = 0; k < 2; k++) p.ell(300 + s * a * 0.98, hc + (0.12 + 0.3 * k) * b, 0.2 * a, 0.18 * a, "#f6f3ee", 2.4 * u);
   p.dot(300 - 0.3 * a, hc - 1.0 * b, 2 * u, "#d8d4ce"); p.dot(300 + 0.2 * a, hc - 1.05 * b, 2 * u, "#d8d4ce");
-};
+}, true);
 export const SH = SH_CLOTH;

@@ -64,7 +64,7 @@ export const heldRacer = (g: G, o: { x: number; y: number; s: number; rot: numbe
   if (tear > 0.02) { p.poly([[-222, 4], [-196, -14], [-170, 4], [-176, 26], [-158, 44], [-192, 58], [-222, 40]], "#e8707a", 6); p.poly([[-214, 12], [-192, 0], [-178, 10], [-172, 40], [-194, 48], [-212, 36]], "#4d060d", 0); }
   p.stroke(curve([-56, 26], [-20, 120 + fl], [70, 150 + fl]), 19, INK); p.stroke(curve([-56, 26], [-20, 120 + fl], [70, 150 + fl]), 11, dk); p.dot(70, 150 + fl, 11);
   const Bh = headBlob(571, 62, 0.4); g.save(); g.translate(14, -16); g.rotate(-a * 0.5); const hp = blobPts(0, 0, Bh); p.shadedFill(hp, "#efc3a6", mul("#efc3a6", SH_SKIN), rad(-120), Bh.a); p.poly(hp, null, 6.5); faceFront(p, 0, 8, 124, (o.expr ?? "shock") as Expr, 0.6, 0.4, 0, false, "#efc3a6", undefined, false, 3);
-  g.translate(-300, 0); C.helmet(p, { a: Bh.a, b: Bh.b, hc: 0, u: 1.24 } as any); g.restore();
+  g.translate(-300, 0); C.helmet(p, { a: Bh.a, b: Bh.b, hc: 0, u: 1.24, pinned: true, facing: 0.6 } as any); g.restore();
   g.restore(); return hip;
 };
 /** red drops flying from a point */
@@ -114,3 +114,28 @@ export const stuckSki = (g: G, x: number, y: number, s: number, boot = true) => 
 export const cordsAt = (g: G, x: number, y: number, s: number, t: number) => { const p = new Pen(g); for (let i = 0; i < 7; i++) { const a = -2.7 + i * 0.93, L = (150 + 40 * rnd(4, i)) * s, w = 5 * noise1(t * 20 + i, 1); const Q = curve([x, y], [x + Math.cos(a) * L * 0.5 + w, y + Math.sin(a) * L * 0.5 + 12 * s], [x + Math.cos(a) * L, y + Math.sin(a) * L]); p.stroke(Q, 11 * s, "#7a2a14"); p.stroke(Q, 7 * s, "#ef6a32"); } p.ell(x, y, 15 * s, 13 * s, "#ef6a32", 4 * s); };
 /** full-frame net. cell = mesh size; bulge pulls it toward (bx,by) */
 export const fullNet = (g: G, cell: number, w: number, b: { x: number; y: number; k: number; r: number }) => { const f = (x: number, y: number): P2 => { const dx = x - b.x, dy = y - b.y, q = Math.exp(-(dx * dx + dy * dy) / (b.r * b.r)) * b.k; return [x - dx * 0.35 * q, y - dy * 0.35 * q + 40 * q]; }; g.save(); g.lineCap = "round"; g.lineJoin = "round"; for (const [lw, c] of [[w + 4, "#6e2412"], [w, "#ee6a34"]] as [number, string][]) { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); for (let d = -1; d < 2; d += 2) for (let o = -H; o < W + H; o += cell) { for (let i = 0; i <= 40; i++) { const y = -20 + (i / 40) * (H + 40), x = d > 0 ? o + y : o + H - y; const [a, c2] = f(x, y); i ? g.lineTo(a, c2) : g.moveTo(a, c2); } } g.stroke(); } g.restore(); };
+
+// ---------- what the rocks leave on her: scrapes, cuts, bruises and torn cloth, each on the part that hit (no named injury: the list was never published)
+const tear = (p: Pen, x: number, y: number, r: number, seed: number, drip = 0) => { const P: P2[] = [], Q: P2[] = []; for (let i = 0; i < 12; i++) { const a = (i / 12) * 6.283, q = r * (i % 2 ? 0.62 : 1.05) * (0.85 + 0.35 * rnd(seed, i)); P.push([x + Math.cos(a) * q * 1.15, y + Math.sin(a) * q]); Q.push([x + Math.cos(a) * q * 0.72, y + Math.sin(a) * q * 0.6]); }
+  if (drip) { p.stroke([[x + r * 0.2, y], [x + r * 0.3, y + drip]], r * 0.5, INK); p.stroke([[x + r * 0.2, y], [x + r * 0.3, y + drip]], r * 0.28, BLOOD2); }
+  p.poly(P, "#f0b79c", r * 0.16); p.poly(Q, BLOOD2, 0); p.stroke([[x - r * 0.3, y - r * 0.2], [x + r * 0.1, y - r * 0.28]], r * 0.14, "#e0525a"); };
+export const FALLHITS = [153.45, 164.15, 165.3, 166.55, 169.5, 170.3, 171.05, 171.85, 172.55, 179.65, 180.6];
+/** which side of her is down on the rock at each hit (degrees of body rotation) and how far that part is from her centre */
+export const HITANG = [60, 235, 25, 180, 90, 260, 205, 335, 125, 165, 285], HITRAD = [150, 215, 255, 400, 130, 150, 390, 290, 215, 400, 140];
+/** add the marks of the first n hits to a figure of hers */
+export const hurt = (f: Fig, n: number, helmetCol: [string, string]): Fig => { if (n <= 0) return f; const arms = (f.opts as any).arms ?? [], cr = Math.max(0, Math.min(1, (f.opts as any).crouch ?? 0));
+  return { ...f, front: (p, L) => { const { u, HH, chin, torsoBot, hc, a, b, Ta } = L, hipY = torsoBot - 0.12 * HH, crH = Math.min(cr, 0.6) / 0.6;
+    const leg = (s: number, i0: number, i1: number) => { const F: P2 = [300 + s * (cr ? 21 + 8 * crH : 22) * u, 975 - 4 * u], hp: P2 = [300 + s * 15 * u, hipY], k: P2 = cr ? [300 + s * (22 + 30 * crH) * u, hipY + (F[1] - hipY) * (0.48 + 0.14 * crH)] : [(hp[0] + F[0]) / 2 + s * 1.5 * u, (hipY + F[1]) / 2], c = curve(hp, k, F, 12).slice(i0, i1); p.stroke(c, 13 * u, INK); p.stroke(c, 8.5 * u, "#f0b79c"); p.stroke(c.slice(1, -1), 6 * u, BLOOD2); const m = c[c.length >> 1]; p.stroke([m, [m[0] + 1.5 * u, m[1] + 13 * u]], 3 * u, BLOOD2); };
+    if (n >= 1) tear(p, 300 + 0.66 * Ta, torsoBot - 0.3 * HH, 10 * u, 3, 0);
+    if (n >= 2) tear(p, 300 - 0.62 * Ta, chin + 0.22 * HH, 11 * u, 5, 12 * u);
+    if (n >= 3) leg(1, 4, 8);
+    if (n >= 5) tear(p, 300 + 0.5 * Ta, chin + 0.62 * HH, 13 * u, 8, 14 * u);
+    if (n >= 6) { const h: P2 = arms[0]?.hand ?? [300 - (1.12 * Ta + 7 * u), chin + 1.04 * HH], S: P2 = [300 - 0.85 * Ta, chin + 0.12 * HH], d = Math.hypot(S[0] - h[0], S[1] - h[1]) || 1; p.dot(h[0], h[1], 8 * u); p.dot(h[0], h[1], 5.6 * u, BLOOD2); p.stroke([h, [h[0] + ((S[0] - h[0]) / d) * 9 * u, h[1] + ((S[1] - h[1]) / d) * 9 * u]], 5 * u, BLOOD2); }
+    if (n >= 8) leg(-1, 6, 10);
+    if (n >= 9) tear(p, 300 + 0.66 * Ta, chin + 0.2 * HH, 10 * u, 11, 10 * u);
+    if (n >= 11) tear(p, 300 - 0.45 * Ta, torsoBot - 0.36 * HH, 13 * u, 14, 13 * u);
+    C.onHead(p, L, () => { const fx = 300 + 7 * u * (L.facing ?? 0);
+      if (n >= 7) { p.ell(fx - 13 * u, hc + 2 * u, 11.5 * u, 10 * u, "rgba(98,50,110,0.55)", 0); p.stroke([[fx + 1 * u, hc + 11 * u], [fx + 1.5 * u, hc + 19 * u]], 3 * u, BLOOD2); p.dot(fx + 1 * u, hc + 10.5 * u, 1.8 * u, BLOOD2); } // a black eye, blood from the nose
+      if (n >= 10) for (let i = 0; i < 4; i++) p.stroke([[fx - (33 - 2 * i) * u, hc + (10 + 4.5 * i) * u], [fx - (20 + i) * u, hc + (14 + 4.5 * i) * u]], 1.9 * u, BLOOD2); // scraped cheek
+      if (n >= 4) { p.stroke([[fx + 24 * u, hc - 17 * u], [fx + 27 * u, hc - 4 * u], [fx + 26 * u, hc + 10 * u], [fx + 29 * u, hc + 20 * u]], 3.4 * u, BLOOD2); } }); // blood running from under the helmet
+    C.helmet(p, L, helmetCol[0], helmetCol[1], (n >= 4 ? 1 : 0) + (n >= 7 ? 1 : 0) + (n >= 10 ? 1 : 0)); } }; };

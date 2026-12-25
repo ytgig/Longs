@@ -2,7 +2,7 @@
 // host paper screen, date stamp) + stylised FX (flash, burst, speed lines, confetti, camera flashes, blood splats).
 import { createCanvas, loadImage, GlobalFonts, Image } from "@napi-rs/canvas";
 import { existsSync } from "fs";
-import { Pen, bodyFront, rad, INK, rnd, P2, FACE, FrontOpts, fxBurst } from "./toon";
+import { Pen, bodyFront, rad, INK, rnd, P2, FACE, FrontOpts, fxBurst , headBlob } from "./toon";
 import { Who, layout, Lay } from "./cast";
 
 export const W = 1920, H = 1080, FPS = 30;
@@ -80,7 +80,8 @@ export type Fig = { who: Who; x: number; y: number; s: number; rot?: number; opt
   shadow?: number; tint?: [string, number]; flip?: boolean };
 /** a figure: soles centre at stage (x, y), s = px per design unit; rotation about the soles */
 export const drawFig = (g: G, f: Fig) => {
-  const L = layout(f.who, f.opts.crouch ?? 0);
+  const L = layout(f.who, f.opts.crouch ?? 0) as Lay;
+  { const o = f.opts as any, H = headBlob(f.who.seed, L.a, o.facing ?? 0); L.facing = o.facing ?? 0; L.hrot = H.rot; L.tilt = rad(o.headTilt ?? 0); L.pinned = true; }
   if (f.opts.mode === "sit") { const d = 975 - 0.2 * L.HH - L.torsoBot; L.torsoBot += d; L.chin += d; L.hc += d; } // extras follow the seated body
   if (f.shadow) { // soft contact shadow on the ground plate
     g.save(); g.translate(f.x, f.y); g.scale(1, 0.22);
@@ -90,10 +91,10 @@ export const drawFig = (g: G, f: Fig) => {
   }
   g.save(); g.translate(f.x, f.y); if (f.rot) g.rotate(rad(f.rot)); g.scale(f.flip ? -f.s : f.s, f.s); g.translate(-300, -975);
   const p = new Pen(g);
-  if (f.behind) { f.behind(p, L); p.rot = null; }
+  if (f.behind) { g.save(); f.behind(p, L); g.restore(); p.rot = null; }
   bodyFront(p, f.who.o, { light: rad(-120), ...f.opts, seed: f.who.seed });
   p.rot = null;
-  if (f.front) f.front(p, L);
+  if (f.front) { const A = rad((f.opts as any).tilt ?? 0), hy = L.torsoBot - 0.12 * L.HH; g.translate(300, hy); g.rotate(A); g.translate(-300, -hy); f.front(p, L); } // extras lean with the body
   g.restore();
 };
 /** figures on their own layer, colour-matched to the plate (a tint laid over them only) */

@@ -381,7 +381,7 @@ export const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr,
   mouth(p, F.mouth, mx, my, u);
   if (moustache) for (const s of [-1, 1])
     taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
-  if (expr === "nervous" || expr === "whisper") p.ell(cx + 44 * u * (facing || 1), cy - 6 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u); // (whisper too: it blinked on and off with every mouth swap)
+  if (expr === "nervous" || expr === "whisper") p.ell(cx - 33 * u * (Math.sign(facing) || 1), cy + 3 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u); // (whisper too: it blinked on and off with every mouth swap)
 };
 
 /** our extras: full beard (behind the mouth), goatee, rectangular glasses */

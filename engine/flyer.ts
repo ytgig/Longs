@@ -8,7 +8,7 @@ export type Suit = { col: string; helmet: string; stripe: string; skin: string; 
 export const RED: Suit = { col: "#d4262c", helmet: "#1c1c22", stripe: "#d4262c", skin: "#eab894", seed: 512 };
 export const GREY: Suit = { col: "#5b7f9c", helmet: "#e9e4d8", stripe: "#3b5b7a", skin: "#f0c8a4", seed: 533, cam: true };
 /** x,y = chest on stage; s scale (1 = head ~125 px wide); spread 0..1 wings; armsUp: panic flail */
-export const flyer = (g: G, o: { suit: Suit; x: number; y: number; s: number; rot?: number; expr?: string; look?: number; blink?: number; spread?: number; t: number; flap?: number; flail?: number; flip?: boolean; near?: P2; item?: (p: Pen, h: P2, u: number) => void; headRot?: number }) => {
+export const flyer = (g: G, o: { suit: Suit; x: number; y: number; s: number; rot?: number; expr?: string; look?: number; blink?: number; spread?: number; t: number; flap?: number; flail?: number; flip?: boolean; near?: P2; item?: (p: Pen, h: P2, u: number) => void; headRot?: number; inFront?: boolean }) => {
   const { suit, t, spread = 1, flap = 1, flail = 0 } = o, u = 1.24, p = new Pen(g), dk = mul(suit.col, [0.68, 0.68, 0.76]), mid = mul(suit.col, [0.86, 0.86, 0.9]);
   g.save(); g.translate(o.x, o.y); g.rotate(rad(o.rot ?? 0)); g.scale(o.flip ? -o.s : o.s, o.s);
   const w = (k: number) => 7 * flap * Math.sin(t * 26 + k * 1.9), fl = flail * 34 * Math.sin(t * 22);
@@ -27,16 +27,19 @@ export const flyer = (g: G, o: { suit: Suit; x: number; y: number; s: number; ro
   p.gradFill(T, suit.col, mid, rad(-110)); p.poly(T, null, 7); p.stroke([[-200, 20], [-120, 30], [-40, 28]], 3, dk);
   p.poly([[-168, -36], [-84, -44], [-78, -16], [-160, -10]], shade(suit.col, 0.5), 4); // parachute pack
   if (!o.near) { wing([-58, 28], nearH, [-186, 40], [f2[0] + 44, f2[1]], suit.col, 7); }
-  p.stroke(curve([-56, 26], [(nearH[0] - 56) / 2 - (o.near ? 30 : 6), nearH[1] * 0.6 + (o.near ? 34 : 0)], nearH), 9.5, shade(suit.col, 0.42)); if (o.item) o.item(p, nearH, u); p.dot(nearH[0], nearH[1], 9.5);
+  const armTo = () => { p.stroke(curve([-56, 26], [(nearH[0] - 56) / 2 - (o.near ? 30 : 6), nearH[1] * 0.6 + (o.near ? 34 : 0)], nearH), 9.5, shade(suit.col, 0.42)); if (o.item) o.item(p, nearH, u); p.dot(nearH[0], nearH[1], 9.5); };
+  if (!o.inFront) armTo();
   // head (upright bean face), helmet
   const B = headBlob(suit.seed, 62, 0.4), hx = 14, hy = -16;
   g.save(); g.translate(hx, hy); g.rotate(rad((o.headRot ?? 0) - 0.5 * (o.rot ?? 0) * (o.flip ? -1 : 1))); 
   const hp = blobPts(0, 0, B); p.shadedFill(hp, suit.skin, mul(suit.skin, SH_SKIN), rad(-120), B.a); p.poly(hp, null, 6.5);
   faceFront(p, 0, 6, 124, (o.expr ?? "calm") as Expr, 0.6, o.look ?? 0.6, o.blink ?? 0, false, suit.skin, undefined, false, 3);
-  g.save(); g.translate(-300, 0); C.helmet(p, { a: B.a, b: B.b, hc: 0, u } as any, suit.helmet, suit.stripe); g.restore();
+  g.save(); g.translate(-300, 0); C.helmet(p, { a: B.a, b: B.b, hc: 0, u, pinned: true, facing: 0.6 } as any, suit.helmet, suit.stripe); g.restore();
   if (suit.cam) { p.poly([[-14, -78], [22, -78], [22, -56], [-14, -56]], "#2a2a30", 4); p.dot(14, -67, 6, "#9fc4dc"); }
-  p.stroke([[-48, 8], [-34, 44], [-8, 58]], 4, "#17171c"); // chin strap
-  g.restore(); g.restore();
+  p.stroke([[-52, 22], [-36, 46], [-8, 58]], 4, "#17171c"); // chin strap
+  g.restore();
+  if (o.near && o.item && o.inFront) armTo(); // a cup at the lips is in front of the face
+  g.restore();
 };
 
 // ---- clouds of snow / dust (soft, photoreal-ish sprites)

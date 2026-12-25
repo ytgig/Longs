@@ -7,7 +7,7 @@ import { SHOTS3, JOLT3 } from "./mtn_p3";
 import { SHOTS4, JOLT4 } from "./mtn_p4";
 import { SHOTS5, JOLT5 } from "./mtn_p5";
 export const DURATION = 375.0;
-export const PLATES = ["raw0", "raw1", "raw2", "raw3", "raw4", "raw5", "raw6", "raw7", "raw8", "raw9", "raw10"];
+export const PLATES = ["raw0", "raw1", "raw2", "raw3", "raw4", "raw5", "raw6", "raw7", "raw8", "raw9", "raw10", "raw11", "raw12", "raw13", "raw14", "raw15", "raw16", "raw17", "raw18", "raw19", "raw20", "raw21"];
 const ALL = [...SHOTS2, ...SHOTS3, ...SHOTS4, ...SHOTS5, ...SHOTS1], J = [3.5, ...HITS, 11.05, 12.12, ...JOLT2, ...JOLT3, ...JOLT4, ...JOLT5];
 const WORSE = 18.3, T: [number, number][] = [[0, 0], [19.42, 1], [105.42, 2], [219.98, 3], [351.2, 0]];
 const meter = (g: G, t: number) => {

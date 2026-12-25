@@ -42,8 +42,9 @@ S(66.75, 72.95, (g, t) => { drawPaper(g, t); const tc = twos(t), F = 50, fh = 11
   p.poly([[-100, 0], [2100, 0], [2100, 500], [-100, 500]], "#8d8a86", 10); for (let i = 0; i < 24; i++) p.stroke([[i * 90, 30 + 60 * rnd(2, i)], [i * 90 + 50, 40 + 60 * rnd(3, i)]], 5, "#6b6864"); tower(g, 560, 0, F, fh);
   for (let i = 0; i < 14; i++) { const y = -500 - i * 430; g.fillStyle = "rgba(255,255,255,0.9)"; g.strokeStyle = INK; g.lineWidth = 5; const x = 1300 + 480 * rnd(7, i); g.beginPath(); g.ellipse(x, y, 110, 34, 0, 0, 7); g.ellipse(x + 40, y - 26, 60, 36, 0, 0, 7); g.fill(); }
   const mx = 1010, my = -H0 - 110 + fall * (H0 + 50);
-  if (t < d0 + 0.5) drawFig(g, { ...host(t, "smug", "talkCalm", { look: tc > 67.6 ? 0.8 : 0, arms: [{ hand: [170, 640], bend: 0.7 }, { hand: [500, 480], bend: 0.3, front: true }] }, 610, -H0 - 26, 0.62) });
-  if (t < d1) melon(g, mx + (t < d0 ? -230 + 60 : 0) * (t < d0 ? 1 : 1 - lin(t, d0, d0 + 0.15)), t < d0 ? -H0 - 360 : my - 230 * (1 - lin(t, d0, d0 + 0.4)), 62, q * 16); else melonBurst(g, mx, -10, t - d1);
+  { const th = tc >= d0, lean = th ? 9 * easeOut(lin(tc, d0, d0 + 0.25)) : 0; // he stays on the roof: the camera leaves him, he never disappears
+    drawFig(g, { ...host(t, th ? "smug" : "smug", "talkCalm", { look: tc > 67.6 ? 0.8 : 0, facing: 0.4, tilt: lean, arms: th ? [{ hand: [170, 640], bend: 0.7 }, { hand: [560, 420 + 50 * lin(tc, d0, d0 + 0.3)], bend: 0.2, front: true }] : [{ hand: [170, 640], bend: 0.7 }, { hand: [500, 480], bend: 0.3, front: true }] }, 610, -H0 - 26, 0.62) }); }
+  if (t < d1) melon(g, mx + (t < d0 ? -195 : 0) * (t < d0 ? 1 : 1 - lin(t, d0, d0 + 0.15)), t < d0 ? -H0 - 360 : my - 230 * (1 - lin(t, d0, d0 + 0.4)), 62, q * 16); else melonBurst(g, mx, -10, t - d1);
   g.restore(); if (t > d0 && t < d1) { speedLines(g, t, -90, 0.2 + 1.3 * q, "90,70,60", 9); } if (t >= d1) { pow(g, mx, 850, lin(t, d1, d1 + 0.35), 1.6, 6); if (t < d1 + 0.05) flash(g, 0.9); } }),
 // nothing but fabric
 S(72.95, 79.15, (g, t, k) => { drawPaper(g, t); const tc = twos(t), z = ease(lin(t, 75.5, 76.1)), rock = easeOut(lin(tc, 75.6, 76.2)); g.save(); applyCam(g, { cx: mixN(960, 1090, z), cy: 545, z: mixN(1.0, 1.22, z) + 0.02 * k });

@@ -88,7 +88,7 @@ WH(13.42,-15); add(stinger([523,659,784],.35,.09),13.5,-21); add(modal(.25,[(880
 add(S.riser(.7,r,180,2.0),17.6,-19); add(S.boom(r,1.6),18.27,-10,-.4); add(seg(roar(.9),18.27,19.12,.02,.05),18.27,-10); add(S.thud(r,120,.2,1,.6),18.44,-10)
 n=ns(.7); add(fades(bp(r.standard_normal(n),900,5000,1)*(r.random(n)>.985)*2,.02,.1),18.45,-16); add(gulp(r),18.62,-15)
 # title
-add(S.rev_cymbal(.4,r),19.0,-17); add(S.boom(r,2.2),19.4,-6); WH(19.65,-14,.3); add(stinger([196,233,294,277],.8,.17),19.45,-15)
+add(S.rev_cymbal(.4,r),19.0,-15); WH(19.65,-15,.3)
 # best pilot
 WR(20.78,24.42,-14); FL(20.78,24.42,-20); WH(22.35,-10,.8); add(stinger([784,988,1175,1568],.4,.07),23.15,-22)
 # stadium
@@ -128,14 +128,30 @@ def ST(a,d,db): add(widen(wet_slide(d,r),r,9,.4),a,db)
 def TY(t,n=12,m=22):
     for i in range(n): add(typeclick(r),t+i*.05,-22)
     for i in range(m): add(typeclick(r)*.6,t+.5+i*.03,-26)
+def brass(notes,dur,dec,wob=0.0):  # a low orchestral stab: stacked saws, the filter opens on the hit and closes
+    n=ns(dur); q=np.arange(n)/SR; y=np.zeros(n)
+    for f in notes:
+        for det in (-.6,0,.7):
+            ph=TAU*np.cumsum(f*2**(det/100)*(1+wob*np.sin(TAU*5.2*q)*np.minimum(1,q/.5)))/SR
+            for h in range(1,15): y+=np.sin(h*ph)/h*np.exp(-q*(.6+.55*h)/dec*.8)*(1 if f*h<5200 else 0)
+    y=np.tanh(y/len(notes)*1.1); return y*np.minimum(1,q/.012)*np.exp(-q/dec)*np.minimum(1,(dur-q)/.15)
+acc=np.zeros((2,N))  # title accents: mixed after the ducking, at a fixed level under the voice, so the hit is heard while he reads the title
+def ACC(x,t,db):
+    x=np.asarray(x,float); place(acc,pan(x,0) if x.ndim==1 else x,t,10**(db/20))
+def DUN(t):  # dun, dun, DUUUUN: two short stabs, then the low dissonant one that rings
+    nrm=lambda x:x/np.abs(x).max()
+    for dt,db in ((0,-6),(.25,-4)):
+        ACC(nrm(widen(brass((98,116.54,146.83),.3,.16),r,9,.4)),t+dt,db); ACC(nrm(S.thud(r,62,.5,1.2,.4)),t+dt,db-2)
+    ACC(nrm(widen(brass((36.71,73.42,103.83,146.83,155.56),3.4,1.3,.004),r,11,.5)),t+.56,0); ACC(nrm(S.boom(r,3.0)),t+.56,-2); ACC(nrm(S.thud(r,44,1.0,1.6,.6)),t+.56,-3)
 def TITLE(t,notes):
-    RI(t,1.0,-14); CY(t,.9,-14); add(S.boom(r,2.4),t+.2,-4); TH(t+.2,48,-4); add(crunch(r),t+.2,-13); WH(t+.45,-11,.35); TH(t+.62,95,-10); add(stinger(notes,.7,.14),t+.8,-15)
+    RI(t,1.0,-14); CY(t,.9,-14); DUN(t-.02); add(crunch(r),t+.2,-15); WH(t+.45,-13,.35)
 def STAMP(t): TY(t); add(stinger([392,523.25],.5,.16),t+1.2,-21)
 def flat(d): q=tt(d); return fades(np.sin(TAU*880*q)*.5,.01,.1)
 def beep(): q=tt(.12); return fades(np.sin(TAU*988*q),.005,.03)
 def talkbed(a,b,db=-30): add(seg(G.breeze(b-a+.1,r,.4,.1,500),a,b,.05,.05),a,db)
 def mus(t,seq,gap,db,dec=.6): add(stinger(seq,dec,gap),t,db)
 # ---- Sutton
+DUN(19.14)
 WR(53.9,62.45,-11,.05,.03); FL(53.9,62.45,-17); add(slide_down(1.6,r,900,300),54.4,-22); DR(55.2,63.3,-17,48); IMP=63.35; RI(IMP,4.4,-12,90,2.6); WH(58.0,-12); WH(60.3,-11); HB(60.2,62.4,.55,-12)
 add(seg(S.wind_rush(1,r,.3),62.45,63.3),62.45,-24); add(S.heartbeat(r),62.6,-7); add(S.heartbeat(r),63.02,-6)
 SM(IMP,-1); SM(IMP+.05,-7); ST(IMP+.1,1.0,-12)
@@ -178,6 +194,7 @@ for i in range(6): add(crunch(r)[:ns(.4)],181.4+i*.46,-17,(-1)**i*.4)
 RO(184.55,188.4,-17,.5)
 for i in range(6): TH(184.6+i*.33,60,-15)
 HB(184.7,187,.7,-13); DR(186.8,201.8,-20,55); mus(187.1,[329.63,293.66,246.94],.5,-20,1.1); BR(193.4,201.85,-20,1,600); mus(196.8,[293.66,349.23,329.63,261.63,220],.75,-20,1.4)
+for q in (40.35,41.65): add(gulp(r),q+.35,-15,.2); add(lp(r.standard_normal(ns(.3)),2600,2)*np.sin(np.pi*tt(.3)/.3),q,-24,.2)
 # ---- aside
 POP(201.9); mus(202.2,[440],.1,-22); WH(206.95,-8,.4,.5); add(S.clack(r),207.9,-15,.8)
 for i in range(9): add(S.rustle(r,.22,1,2000,7000),209.7+i*.29,-19,.3)
@@ -229,4 +246,5 @@ for i in range(13): add(S.clack(r),361.28+i*.09,-9,-.6+i*.1)
 WR(363.1,365.5,-14); mus(363.2,[523.25,659.25,783.99,1046.5],.2,-16,.8); add(slide_down(.4,r,1400,300),365.55,-14); SM(365.95,-4); ST(366,.5,-12); POP(367.05); WH(368.7,-13,.25); add(S.clack(r),368.95,-12)
 mus(371.6,[523.25,659.25,783.99,659.25,1046.5],.16,-14,.9); add(roar(1.5)*.6,373.3,-24)
 v,_sr=read_wav(VOICE); rep={}; v=v[:, :N]; v=np.pad(v,((0,0),(0,max(0,N-v.shape[1])))); env=json.load(open(ENV)); env=(env+[0]*int(DUR*30))[:int(DUR*30)]
-write_wav(OUT, mix(v,bus,env,report=rep)); print(rep)
+out=mix(v,bus,env,report=rep); vp=np.abs(out).max(); acc*=10**(-13.5/20)*vp/np.abs(acc).max(); out=out+acc  # peaks 13.5 dB under the loudest voice peak
+m=np.abs(out).max(); out=out*min(1,10**(-1/20)/m); write_wav(OUT,out); print(rep,'peak',m)
