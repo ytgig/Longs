@@ -42,6 +42,15 @@ Also save the project's SCRIPT/BUILD notes to the claude.ai Project.
 - 16:9, 1920x1080, 30 fps; ~6-9 min; 3+ entries, worst last.
 - **Locations are always real-life, photoreal** (Higgsfield plates). Only the characters and their injuries are cartoon.
   Vehicles and big props are realistic cut-outs (transparent PNGs).
+- **The place before the incident is never the place of the incident** (user rule, 2026-12-25). They are two different timelines:
+  everything about the hero's normal life (training, titles, tricks, other people doing the same sport) gets its own backgrounds,
+  a different one per scene and per side character; the incident's place appears only from the date stamp on. Later flashbacks to
+  the good days (outro) use the "before" places. Plan these plates per entry before building.
+- **Everything worn stays where it is worn** (user rule, 2026-12-25): pom-pom, band-aid, helmets, masks, wigs keep their exact
+  place on the head when a figure tilts, turns, crouches or lies down. Head extras are drawn through `onHead` in `engine/cast.ts`,
+  never at fixed coordinates. Helmets have an open face: eyes and mouth stay visible. Check every tilted frame.
+- Nobody vanishes: a character leaves a shot by walking, falling or the camera moving off, never by not being drawn.
+- An action shown is completed: a cup touches the lips, a hand touches what it holds.
 - **Characters are the Shorts cast** (`engine/toon.ts`, unchanged): flat 2D bean heads, ink outlines, ink-dot hands, turned ~30°,
   expressive (dumb, funny) faces, poses key-to-key on twos. Extras (helmets, wings, wigs, props) in `engine/cast.ts`.
 - **Injuries are described and shown exactly as on record** (below).
@@ -73,6 +82,10 @@ Also save the project's SCRIPT/BUILD notes to the claude.ai Project.
 - What is on record is what we say and show: a leg torn off is shown torn off; part of a head gone is shown gone, with what was left.
 - Never invent an injury the record doesn't have; when the record is vague, say so and show only the documented outcome.
   If too little is known for a strong entry, suggest swapping the case.
+- **Every hit shown leaves a mark** (user rule, 2026-12-25): the body turns so that the part that gets the mark is the part that
+  lands, marks add up hit after hit, and the aftermath shows all of them and nothing else. Nobody is dug out clean or smiling.
+  When the injury list was never published, the marks stay general (scrapes, cuts, bruises, torn clothes, cracked helmet) and no
+  specific injury is claimed.
 - Clear, not savoured: one 1-2 s read, then cut to the consequence. Cartoon look: flat dark-red blood with one highlight, ink outlines.
 - The hook's pictures cut one frame before each injury (ad safety); full injuries inside the entries.
 - The script carries an injury table (on record → said and shown), approved with the script.
@@ -84,7 +97,8 @@ on each title card with a pop; it jolts on every injury beat. Build it as `drawV
 
 ## Title cards and stamps
 - Title card ~1.4 s: the next location darkened and blurred, the number ("#3") slams in with a shake, the incident name punches
-  in on a red tape strip; the volcano changes state; a riser into a boom.
+  in on a red tape strip; the volcano changes state; a riser into a dramatic low "dun, dun, DUUUN" on the slam (user rule, 2026-12-25), mixed at a fixed
+  level under the voice so the ducking doesn't swallow it.
 - Date stamp on the first establishing shot of an entry: big date + place, typed in.
 
 ## Sound (full spec: `skill/references/SOUND.md`)

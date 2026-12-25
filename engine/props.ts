@@ -44,7 +44,7 @@ export const brokenPilot = (g: G, x: number, y: number, s: number, k: number, t:
 
 /** the racer whose ski is locked in the net: body prone (heading right), the right leg stretched back to the boot at `anchor`.
  *  tear 0..1: the hip rips; at 1 the leg hangs on by a strip. Returns the hip on stage. */
-export const heldRacer = (g: G, o: { x: number; y: number; s: number; rot: number; anchor: P2; tear: number; t: number; expr?: string; flail?: number }): P2 => {
+export const heldRacer = (g: G, o: { x: number; y: number; s: number; rot: number; anchor: P2; tear: number; t: number; expr?: string; flail?: number; oneLeg?: boolean }): P2 => {
   const p = new Pen(g), { s, t, tear } = o, a = rad(o.rot), R = (q: P2): P2 => [o.x + s * (q[0] * Math.cos(a) - q[1] * Math.sin(a)), o.y + s * (q[0] * Math.sin(a) + q[1] * Math.cos(a))];
   const RED = "#cf2a2f", dk = "#8f1e23", hip = R([-186, 26]), A = o.anchor, fl = (o.flail ?? 1) * 40 * Math.sin(twos(t) * 24), w = 30 * s;
   // the held leg: thigh pulled toward the anchor; torn end when it rips
@@ -55,7 +55,7 @@ export const heldRacer = (g: G, o: { x: number; y: number; s: number; rot: numbe
   if (tear > 0.02) { p.ell(B[0], B[1], w * 0.85, w * 0.75, "#e8707a", 6 * s); p.ell(B[0] + 2, B[1], w * 0.6, w * 0.5, "#4d060d", 0); }
   g.save(); g.translate(o.x, o.y); g.rotate(a); g.scale(s, s);
   // free leg with its ski, flailing (raised once the other hip is torn, so the wound reads)
-  g.save(); g.translate(-180, 0); g.rotate(0.42 * clamp(tear * 2)); g.translate(180, 0);
+  g.save(); if (o.oneLeg) { g.beginPath(); g.rect(0, 0, 0, 0); g.clip(); } g.translate(-180, 0); g.rotate(0.42 * clamp(tear * 2)); g.translate(180, 0);
   p.stroke(curve([-180, 0], [-260, -30 + fl], [-340, -60 + fl * 1.4]), 40, INK); p.stroke(curve([-180, 0], [-260, -30 + fl], [-340, -60 + fl * 1.4]), 29, dk);
   g.save(); g.translate(-350, -62 + fl * 1.4); g.rotate(0.5 + fl * 0.01); p.poly([[-26, -34], [22, -34], [44, 16], [-26, 16]], "#eceef2", 6); p.poly([[-190, 16], [150, 16], [206, -8], [212, 2], [160, 34], [-190, 34]], "#1f2b4a", 6); g.restore(); g.restore();
   p.stroke(curve([-60, -20], [-90, -120 - fl], [-20, -190 - fl]), 19, INK); p.stroke(curve([-60, -20], [-90, -120 - fl], [-20, -190 - fl]), 11, dk); p.dot(-20, -190 - fl, 11);
@@ -116,7 +116,7 @@ export const cordsAt = (g: G, x: number, y: number, s: number, t: number) => { c
 export const fullNet = (g: G, cell: number, w: number, b: { x: number; y: number; k: number; r: number }) => { const f = (x: number, y: number): P2 => { const dx = x - b.x, dy = y - b.y, q = Math.exp(-(dx * dx + dy * dy) / (b.r * b.r)) * b.k; return [x - dx * 0.35 * q, y - dy * 0.35 * q + 40 * q]; }; g.save(); g.lineCap = "round"; g.lineJoin = "round"; for (const [lw, c] of [[w + 4, "#6e2412"], [w, "#ee6a34"]] as [number, string][]) { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); for (let d = -1; d < 2; d += 2) for (let o = -H; o < W + H; o += cell) { for (let i = 0; i <= 40; i++) { const y = -20 + (i / 40) * (H + 40), x = d > 0 ? o + y : o + H - y; const [a, c2] = f(x, y); i ? g.lineTo(a, c2) : g.moveTo(a, c2); } } g.stroke(); } g.restore(); };
 
 // ---------- what the rocks leave on her: scrapes, cuts, bruises and torn cloth, each on the part that hit (no named injury: the list was never published)
-const tear = (p: Pen, x: number, y: number, r: number, seed: number, drip = 0) => { const P: P2[] = [], Q: P2[] = []; for (let i = 0; i < 12; i++) { const a = (i / 12) * 6.283, q = r * (i % 2 ? 0.62 : 1.05) * (0.85 + 0.35 * rnd(seed, i)); P.push([x + Math.cos(a) * q * 1.15, y + Math.sin(a) * q]); Q.push([x + Math.cos(a) * q * 0.72, y + Math.sin(a) * q * 0.6]); }
+const tear = (p: Pen, x: number, y: number, r: number, seed: number, drip = 0) => { const P: P2[] = [], Q: P2[] = []; for (let i = 0; i < 14; i++) { const a = (i / 14) * 6.283 + 0.25 * (rnd(seed + 2, i) - 0.5), q = r * (0.62 + 0.62 * rnd(seed, i)), X = Math.cos(a) * q * 1.4, Y = Math.sin(a) * q * 0.78, c = Math.cos(seed * 1.7), n = Math.sin(seed * 1.7); P.push([x + X * c - Y * n, y + X * n + Y * c]); Q.push([x + (X * c - Y * n) * 0.68, y + (X * n + Y * c) * 0.6]); }
   if (drip) { p.stroke([[x + r * 0.2, y], [x + r * 0.3, y + drip]], r * 0.5, INK); p.stroke([[x + r * 0.2, y], [x + r * 0.3, y + drip]], r * 0.28, BLOOD2); }
   p.poly(P, "#f0b79c", r * 0.16); p.poly(Q, BLOOD2, 0); p.stroke([[x - r * 0.3, y - r * 0.2], [x + r * 0.1, y - r * 0.28]], r * 0.14, "#e0525a"); };
 export const FALLHITS = [153.45, 164.15, 165.3, 166.55, 169.5, 170.3, 171.05, 171.85, 172.55, 179.65, 180.6];
