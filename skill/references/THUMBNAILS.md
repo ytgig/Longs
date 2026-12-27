@@ -18,4 +18,10 @@ We take the technique, never a picture: heroes, poses and injuries are ours and 
 - Order of a wound from outside in: torn cloth, skin rim, fat, muscle, bone, then nerve and vessels on top.
 - What is torn off still hangs on a nerve, as in the animation.
 - Check at 336x189 and 168x94 px. If the wound does not read there, make it bigger, not more detailed.
-- Render: `cd engine && npx tsx thumb.ts <outDir> [A B C]` (2560x1440 PNG); deliver 1920x1080 JPG.
+- **Delivery (user rule, 2026-12-27): exactly 1280x720, 16:9, JPG, under 1 MB and as light as possible** (quality 93 gives about 360 KB).
+- Render: `cd engine && npx tsx thumb.ts <outDir> D` (2560x1440 PNG), then scale to 1280x720. A, B, C are the earlier variants.
+
+## Mountain video, variant D (user's corrections, 2026-12-27)
+- Skier without a face, legs up. He is torn in two **at the pelvis bone**, not at the hip joint: each leg stays on its own half of the pelvis, and a nerve and vessels cross the gap.
+- Wingsuit pilot rolled flat as if by a road roller: brain, skull, helmet, teeth and ribs pressed into one smooth sheet. Only one eye stands up on its nerve. The blood trail stays.
+- Flatness reads only in perspective: the sheet lies on the floor, has a thick front edge and a shadow, and the eye rises above it. A frontal flat drawing looked like a face on a disc.

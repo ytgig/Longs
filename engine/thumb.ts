@@ -5,6 +5,7 @@ import * as X from "./gore";
 import { G, P, INK, K, sp, ell, jag, wob, fill, clip, ring, ink, st, air, edge, spat, drip, eyeball, flesh, shaft, boneFill, cord, teeth, tube, cloth, words, tr, rng, lerp, veins } from "./gore";
 import { wingsuit } from "./thumb_wing";
 import { snowboarder } from "./thumb_snow";
+import { pancake } from "./thumb_flat";
 GlobalFonts.registerFromPath(new URL("./fonts/LondrinaSolid-Black.ttf", import.meta.url).pathname, "Londrina");
 type Col = { c: string; dk: string; hi: string };
 const BLUE: Col = { c: "#1ea0f5", dk: "#0a4aa8", hi: "#a4e2ff" };
@@ -83,9 +84,47 @@ const skier = (g: G, o: { face: boolean; col: Col }) => { const { c, dk, hi } = 
   for (const [x, y, r] of [[503, 668, 6.5], [482, 634, 4.5], [540, 646, 4.5]]) { const d = ell(x, y, r * 0.8, r * 1.15); fill(g, d, "#b00f20"); ring(g, d, 2, "#3c040b"); g.beginPath(); g.arc(x - r * 0.25, y - r * 0.3, r * 0.22, 0, 7); g.fillStyle = "#ffb3b3"; g.fill(); }
 };
 
+/** half a pelvis with the break running down its middle edge; x, y = the middle of the split */
+const brokenPelvis = (g: G, x: number, y: number, s: number, side: number, rot: number, seed: number) => { g.save(); g.translate(x, y); g.rotate(rot); g.scale(side * s, s); const r = rng(seed);
+  const brk: P[] = side < 0 ? [[-6, 34], [6, 22], [-10, 10], [4, -4], [-14, -18], [2, -30], [-16, -46], [0, -58], [-12, -74], [4, -88], [-6, -104]] : [[6, 34], [-6, 24], [10, 12], [-4, 0], [14, -14], [-2, -28], [12, -40], [20, -54], [8, -66], [22, -78], [14, -98]];
+  const q: P[] = [...brk, ...sp([[24, -104], [46, -122], [84, -136], [124, -120], [138, -84], [122, -50], [101, -28], [115, -8], [113, 18], [97, 36], [88, 64], [64, 86], [40, 80], [28, 58], [8, 44]], false, 7)]; boneFill(g, q, [0.6, 0.8], seed);
+  clip(g, q, () => { air(g, 86, -84, 46, "150,92,44", 0.55, 1.1, 0.8, 0.5); air(g, 62, -104, 24, "255,255,245", 0.85); g.save(); g.lineJoin = "round"; st(g, brk, 17, "#8d0c1c"); st(g, brk.map(([a, b]) => [a + 6, b] as P), 7, "#d8424c"); g.restore(); for (let i = 0; i < 46; i++) { const k = brk[(r() * brk.length) | 0]; g.beginPath(); g.arc(k[0] + 2 + r() * 9, k[1] + (r() - 0.5) * 11, 0.8 + r() * 1.7, 0, 7); g.fillStyle = i % 3 ? "#ffb9a8" : "#5a0410"; g.fill(); } }); ring(g, q, 5.6 / s, INK, seed);
+  for (const [a, b] of [[30, -66], [36, -44], [40, -86]]) { const h = ell(a, b, 5, 6.5, 0.3); fill(g, h, "#5a0410"); ring(g, h, 2.6 / s); } const f = ell(56, 42, 15, 21, -0.3); fill(g, f, "#5a0410"); ring(g, f, 4.4 / s);
+  const c = ell(101, 0, 24, 27, -0.15); fill(g, c, "#d8b98a"); ring(g, c, 5.2 / s); const b = ell(103, -2, 18, 20); boneFill(g, b, [0.7, 0.7], 6); clip(g, b, () => air(g, 97, -9, 11, "255,255,255", 0.95)); ring(g, b, 4 / s);
+  ink(g, [[96, -126], [86, -106], [98, -94], [82, -76], [90, -60]], 5, INK, 0.05, 0.4); ink(g, [[98, -94], [112, -86]], 3.2, INK, 0.05, 0.5); ink(g, [[brk[6][0] + 10, brk[6][1]], [40, -30], [52, -36], [66, -22]], 4, INK, 0, 0.6); g.restore(); };
+
+/** drop points that double back, so the brush outline has no stray strands */
+const resampleClean = (q: P[]): P[] => q.filter((p, i) => { const a = q[(i + q.length - 1) % q.length]; return Math.hypot(p[0] - a[0], p[1] - a[1]) > 5; });
+
+/** one half of the lower body, torn down the middle. m = x of the tear, side = which way the hip points */
+const bodyHalf = (g: G, m: number, W: number, side: number, col: Col, seed: number) => { const { c, dk, hi } = col, X = (u: number, y: number): P => [m + side * u, y], lx = 4, line = (q: P[], w: number) => { tr(g, q); g.lineJoin = "round"; g.lineWidth = w; g.strokeStyle = INK; g.stroke(); };
+  const tear = jag([X(0, 512), X(10, 560), X(-6, 610), X(8, 660), X(-4, 712), X(6, 770), X(0, 860)], 8, 14, seed, false), out = [...tear.slice().reverse(), ...sp([X(6, 503), X(30, 497), X(W * 0.34, 494), X(W * 0.62, 520), X(W * 0.84, 578), X(W * 0.97, 670), X(W, 760), X(W * 1.01, 860)], false, 12)]; const o0 = resampleClean(out.filter((p) => p[1] > 505 || Math.abs(p[0] - m) > 4)), o = side < 0 ? o0 : o0.slice().reverse();
+  cloth(g, o, c, dk, hi, { w: 32, ol: 0, dx: lx, dy: 6 }); line(o, 9); clip(g, o, () => { air(g, m + side * 60, 660, 170, "150,6,24", 0.4); ink(g, sp([X(W * 0.86, 640), X(W * 0.8, 690), X(W * 0.84, 750)], false), 4.4, "#0a2f70", 0.2, 0.2); ink(g, sp([X(W * 0.7, 560), X(W * 0.62, 580)], false), 4, "#0a2f70", 0.2, 0.6); });
+  const hole = [...tear.slice(2).map(([x, y]) => [x - side * 3, y] as P), ...jag(sp([X(176, 860), X(184, 740), X(174, 650), X(146, 588), X(98, 550), X(40, 532)], false, 10), 10, 15, seed + 2, false)]; const H = resampleClean(hole); fill(g, H, SKIN); edge(g, H, "#d23a48", 15, 5); line(H, 6.5);
+  const meat = [...jag([X(6, 536), X(4, 566), X(-14, 612), X(0, 664), X(-12, 716), X(-2, 770), X(-8, 860)], 7, 12, seed + 3, false), ...jag(sp([X(160, 860), X(167, 742), X(158, 660), X(132, 604), X(90, 570), X(38, 552)], false, 10), 6, 12, seed + 4, false)]; flesh(g, meat, 1.4, seed + 5, { fat: 20, ol: 0, n: 130 }); line(meat, 5.5); };
+
+/** v2: he is split at the pelvis. The leg stays on its own half of the hips; only nerves and vessels cross the gap */
+const skierSplit = (g: G, col: Col) => { const { c, dk, hi } = col, fold = "#0a2f70";
+  spat(g, 330, 610, 44, 210, 3, { sx: 0.9, sy: 1.5, max: 7 }); spat(g, 330, 470, 34, 60, 8, { max: 5 });
+  // left half, on its leg
+  const L1 = tube([[128, 660], [70, 556], [48, 466], [98, 356]], 68, 44, 1.02); cloth(g, L1, c, dk, hi, { w: 15, ol: 8 }); clip(g, L1, () => { for (const [q, w] of [[[[24, 466], [50, 476], [72, 466]], 4], [[[28, 494], [50, 492], [66, 482]], 3]] as [P[], number][]) ink(g, sp(q, false), w, fold, 0.1, 0.6); }); ski(g, [61, 282], [0.88, -0.475], [0.475, 0.88], 72, 292, 0.86);
+  g.save(); g.translate(0, -28); bodyHalf(g, 262, 246, -1, col, 6); brokenPelvis(g, 262, 664, 0.98, -1, 0.04, 4); g.restore();
+  // right half: the hip, the bone and the whole leg, pulled away
+  const R1 = tube([[520, 660], [574, 566], [608, 478], [590, 372]], 68, 44, 1.02); cloth(g, R1, c, dk, hi, { w: 15, ol: 8 }); clip(g, R1, () => { for (const [q, w] of [[[[582, 476], [606, 486], [630, 476]], 4], [[[590, 504], [606, 502], [624, 492]], 3]] as [P[], number][]) ink(g, sp(q, false), w, fold, 0.1, 0.6); }); ski(g, [521, 332], [0.5, -0.866], [0.866, 0.5], 112, 186, 0.86);
+  g.save(); g.translate(0, -28); g.translate(440, 760); g.rotate(0.13); g.translate(-440, -760); bodyHalf(g, 392, 196, 1, col, 16); brokenPelvis(g, 392, 662, 0.98, 1, 0.02, 7); g.restore();
+  // what still holds the halves together
+  g.save(); g.translate(0, -28); const thread = (q: P[], w: number) => { st(g, sp(q, false), w + 3.4, INK); st(g, sp(q, false), w, "#ffd9c6"); };
+  cord(g, [[256, 700], [300, 716], [346, 706], [392, 694]], 9, 11, { c: "#e8303e", lo: "#8d0a18", hi: "#ff9a98", ol: 3.6 }); drip(g, 330, 714, 26, 6, 3);
+  cord(g, [[248, 566], [280, 588], [292, 616], [286, 640]], 10, 5, { c: "#e8303e", lo: "#8d0a18", hi: "#ff9a98", ol: 3.8 }); drip(g, 286, 640, 40, 7, 4); cord(g, [[424, 580], [400, 596], [388, 622]], 8, 9, { c: "#5a6fd0", lo: "#2b358a", hi: "#c4d0ff", ol: 3.4 }); drip(g, 388, 622, 36, 5.5, 9);
+  cord(g, [[244, 622], [286, 652], [322, 640], [356, 654], [406, 628]], 15, 2, { c: "#ffd9c6", lo: "#d9606c", ol: 5 }); thread([[300, 650], [308, 676], [298, 694]], 3); thread([[340, 646], [336, 620], [346, 600]], 3); thread([[368, 648], [378, 672]], 2.8);
+  for (const [x, y, l, w] of [[118, 700, 40, 6], [270, 744, 30, 6]]) drip(g, x, y, l, w, x);
+  for (const [x, y, r] of [[318, 560, 6], [338, 530, 4.5], [306, 510, 4], [352, 574, 4.5]]) { const d = ell(x, y, r * 0.85, r * 1.1); fill(g, d, "#b00f20"); ring(g, d, 2, "#3c040b"); }
+  spat(g, 214, 600, 22, 60, 15, { max: 5 }); spat(g, 100, 680, 28, 90, 16, { max: 5 }); spat(g, 540, 660, 26, 90, 18, { max: 5 }); g.restore(); };
+
+
 const main = async () => { const [out, ...vs] = process.argv.slice(2); K.v = 2;
-  for (const v of vs.length ? vs : ["A", "B", "C"]) { const cv = createCanvas(1280 * K.v, 720 * K.v), g: G = cv.getContext("2d"); g.scale(K.v, K.v); g.fillStyle = "#ffffff"; g.fillRect(0, 0, 1280, 720);
-    skier(g, { face: v !== "C", col: BLUE }); if (v === "B") { g.save(); g.translate(955, 724); g.scale(1.1, 1.1); g.translate(-955, -724); snowboarder(g); g.restore(); } else wingsuit(g);
-    words(g, "SKIING", 300, 122, 118, 3); words(g, v === "B" ? "SNOWBOARDING" : "WINGSUIT", v === "B" ? 940 : 962, 122, v === "B" ? 104 : 118, 5);
+  for (const v of vs.length ? vs : ["D"]) { const cv = createCanvas(1280 * K.v, 720 * K.v), g: G = cv.getContext("2d"); g.scale(K.v, K.v); g.fillStyle = "#ffffff"; g.fillRect(0, 0, 1280, 720);
+    if (v === "D") { skierSplit(g, BLUE); pancake(g); } else { skier(g, { face: v !== "C", col: BLUE }); if (v === "B") { g.save(); g.translate(955, 724); g.scale(1.1, 1.1); g.translate(-955, -724); snowboarder(g); g.restore(); } else wingsuit(g); }
+    words(g, "SKIING", v === "D" ? 318 : 300, 122, 118, 3); words(g, v === "B" ? "SNOWBOARDING" : "WINGSUIT", v === "B" ? 940 : v === "D" ? 968 : 962, 122, v === "B" ? 104 : 118, 5);
     writeFileSync(`${out}/thumb_${v}.png`, cv.toBuffer("image/png")); console.log(v); } };
 main();

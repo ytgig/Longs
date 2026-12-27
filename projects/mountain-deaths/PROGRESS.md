@@ -9,3 +9,4 @@
 - Accuracy: Balet wears a helmet on the mountain, and carries only general marks (scrapes, cuts, bruises, torn clothes): her injury list was never published and the narration says so. Sutton: unrecognisable. Reinstadler: split pelvis, torn vessels, leg almost off.
 
 - 2026-12-27: thumbnails v2 (`engine/thumb.ts`): 1 skiing + wingsuit (main), 2 skiing + snowboarding, 3 no face. Rules in `skill/references/THUMBNAILS.md`.
+- 2026-12-27: thumbnail D (`sheets/thumbnail_skiing_wingsuit.jpg`, 1280x720, 358 KB): split pelvis, rolled-flat pilot.
