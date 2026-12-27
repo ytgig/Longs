@@ -10,3 +10,4 @@
 
 - 2026-12-27: thumbnails v2 (`engine/thumb.ts`): 1 skiing + wingsuit (main), 2 skiing + snowboarding, 3 no face. Rules in `skill/references/THUMBNAILS.md`.
 - 2026-12-27: thumbnail D (`sheets/thumbnail_skiing_wingsuit.jpg`, 1280x720, 358 KB): split pelvis, rolled-flat pilot.
+- 2026-12-27: chosen thumbnail = E (`sheets/thumbnail_skiing_wingsuit.jpg`): split pelvis + the upright wingsuit pilot; the flat one (D) was rejected.

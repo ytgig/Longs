@@ -19,9 +19,9 @@ We take the technique, never a picture: heroes, poses and injuries are ours and 
 - What is torn off still hangs on a nerve, as in the animation.
 - Check at 336x189 and 168x94 px. If the wound does not read there, make it bigger, not more detailed.
 - **Delivery (user rule, 2026-12-27): exactly 1280x720, 16:9, JPG, under 1 MB and as light as possible** (quality 93 gives about 360 KB).
-- Render: `cd engine && npx tsx thumb.ts <outDir> D` (2560x1440 PNG), then scale to 1280x720. A, B, C are the earlier variants.
+- Render: `cd engine && npx tsx thumb.ts <outDir> E` (2560x1440 PNG), then scale to 1280x720. A, B, C, D are the earlier variants.
 
-## Mountain video, variant D (user's corrections, 2026-12-27)
-- Skier without a face, legs up. He is torn in two **at the pelvis bone**, not at the hip joint: each leg stays on its own half of the pelvis, and a nerve and vessels cross the gap.
-- Wingsuit pilot rolled flat as if by a road roller: brain, skull, helmet, teeth and ribs pressed into one smooth sheet. Only one eye stands up on its nerve. The blood trail stays.
-- Flatness reads only in perspective: the sheet lies on the floor, has a thick front edge and a shadow, and the eye rises above it. A frontal flat drawing looked like a face on a disc.
+## Mountain video: the chosen thumbnail is variant E (user, 2026-12-27)
+- Skiing (approved): no face, legs up, torn in two **at the pelvis bone**, not at the hip joint. Each leg stays on its own half of the pelvis; a nerve and vessels cross the gap.
+- Wingsuit (approved): the upright figure with the split helmet, brain, ribs, broken arm and one eye hanging on its nerve, with the blood trail behind it.
+- Rejected: the pilot rolled flat into a pancake with one eye standing up (variant D). A big readable face works better than a flat body.

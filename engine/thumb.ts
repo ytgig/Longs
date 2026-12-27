@@ -123,8 +123,8 @@ const skierSplit = (g: G, col: Col) => { const { c, dk, hi } = col, fold = "#0a2
 
 
 const main = async () => { const [out, ...vs] = process.argv.slice(2); K.v = 2;
-  for (const v of vs.length ? vs : ["D"]) { const cv = createCanvas(1280 * K.v, 720 * K.v), g: G = cv.getContext("2d"); g.scale(K.v, K.v); g.fillStyle = "#ffffff"; g.fillRect(0, 0, 1280, 720);
-    if (v === "D") { skierSplit(g, BLUE); pancake(g); } else { skier(g, { face: v !== "C", col: BLUE }); if (v === "B") { g.save(); g.translate(955, 724); g.scale(1.1, 1.1); g.translate(-955, -724); snowboarder(g); g.restore(); } else wingsuit(g); }
-    words(g, "SKIING", v === "D" ? 318 : 300, 122, 118, 3); words(g, v === "B" ? "SNOWBOARDING" : "WINGSUIT", v === "B" ? 940 : v === "D" ? 968 : 962, 122, v === "B" ? 104 : 118, 5);
+  for (const v of vs.length ? vs : ["E"]) { const cv = createCanvas(1280 * K.v, 720 * K.v), g: G = cv.getContext("2d"); g.scale(K.v, K.v); g.fillStyle = "#ffffff"; g.fillRect(0, 0, 1280, 720);
+    if (v === "D" || v === "E") { skierSplit(g, BLUE); if (v === "D") pancake(g); else wingsuit(g); } else { skier(g, { face: v !== "C", col: BLUE }); if (v === "B") { g.save(); g.translate(955, 724); g.scale(1.1, 1.1); g.translate(-955, -724); snowboarder(g); g.restore(); } else wingsuit(g); }
+    words(g, "SKIING", v === "D" || v === "E" ? 318 : 300, 122, 118, 3); words(g, v === "B" ? "SNOWBOARDING" : "WINGSUIT", v === "B" ? 940 : v === "D" ? 968 : 962, 122, v === "B" ? 104 : 118, 5);
     writeFileSync(`${out}/thumb_${v}.png`, cv.toBuffer("image/png")); console.log(v); } };
 main();
