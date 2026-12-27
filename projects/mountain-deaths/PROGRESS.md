@@ -7,3 +7,5 @@
 - v2 (2026-12-25, user's list of fixes): extras pinned to the head (`onHead`), open-face helmets, new places for everything before the incidents (raw11 fjord, raw12 Dolomites, raw13 lake, raw14 snow bowl, raw15 summit, raw16 podium village, raw17 forest, raw18 glacier course, raw19 night slalom, raw20 spring slope, raw21 misty forest), raw7 operating room, raw9 debris, raw10 start hut; `plates/unused` = ridge and couloir (kept out: the user is happy with the incident places). Marks after every hit on Balet (`hurt`, `FALLHITS`, `HITANG` in props.ts), coffee sip, host stays on the roof, DUN on title cards.
 - `engine/charsheet.ts` draws the three character sheets and both thumbnails into `sheets/`.
 - Accuracy: Balet wears a helmet on the mountain, and carries only general marks (scrapes, cuts, bruises, torn clothes): her injury list was never published and the narration says so. Sutton: unrecognisable. Reinstadler: split pelvis, torn vessels, leg almost off.
+
+- 2026-12-27: thumbnails v2 (`engine/thumb.ts`): 1 skiing + wingsuit (main), 2 skiing + snowboarding, 3 no face. Rules in `skill/references/THUMBNAILS.md`.
