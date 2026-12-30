@@ -13,7 +13,7 @@ In the look test the SFX covered the narration. Now:
 - **Every action has a sound:** rotor, wind, whooshes, skis on ice, crowd, avalanche roar, impacts, rescue helicopter, hospital beeps.
 - **Risers** make it more interesting: a riser or reverse cymbal into every title card and every impact, tension drones and
   heartbeats under build-ups, a sudden drop to near-silence on the worst word.
-- **Short melodies** may be composed: 2–4 s melodic stingers for title cards, the volcano tiers and the outro, built with the
+- **Short melodies** may be composed: 2–4 s melodic stingers for title cards, the volcano tiers and the last line, built with the
   base music tools (`base/cartoon-3d-short/templates/audio/instruments.py`, `music.py`). They obey the same levels.
 - A quiet room tone per location, so cuts never go to digital silence (except a deliberate silence beat).
 - No music bed unless the user asks; he decides on music.

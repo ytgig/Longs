@@ -19,7 +19,7 @@ on the worst entry, in a **constant red eruption with lava spilling out**, nonst
 | 1 Awake — PAINFUL | entry #3 | same rock, warmer rim light | grey smoke puffs every ~1.5 s | eyes open, small shudder on each puff | soft rumble on the title card |
 | 2 Rumbling — HORRIFYING | entry #2 | glowing orange cracks down the sides | lava bubbling at the rim, ash cloud | constant tremble, bigger shake on the impact | rumble + lava bubbling stinger |
 | 3 Erupting — NIGHTMARE | entry #1 | red-hot, cracks bright | **constant eruption**: lava fountain, lava pouring down all sides, glowing rocks flying, smoke column | never stops for the whole entry, jolts on the worst beat | eruption boom on the title card, lava hiss bed (quiet, under the voice) |
-| back to sleep | outro end | cools down | last puff | eyes close | — |
+| back to sleep | the very last line (no separate outro) | cools down fast | last puff | eyes close | — |
 
 ## Rules
 - The state changes **on the title card** of each entry (with a pop: scale 1.0 → 1.18 → 1.0 over ~0.3 s) and stays for the whole entry.

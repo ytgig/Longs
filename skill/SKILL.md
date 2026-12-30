@@ -45,7 +45,7 @@ Also save the project's SCRIPT/BUILD notes to the claude.ai Project.
 - **The place before the incident is never the place of the incident** (user rule, 2026-12-25). They are two different timelines:
   everything about the hero's normal life (training, titles, tricks, other people doing the same sport) gets its own backgrounds,
   a different one per scene and per side character; the incident's place appears only from the date stamp on. Later flashbacks to
-  the good days (outro) use the "before" places. Plan these plates per entry before building.
+  the good days use the "before" places. Plan these plates per entry before building.
 - **Everything worn stays where it is worn** (user rule, 2026-12-25): pom-pom, band-aid, helmets, masks, wigs keep their exact
   place on the head when a figure tilts, turns, crouches or lies down. Head extras are drawn through `onHead` in `engine/cast.ts`,
   never at fixed coordinates. Helmets have an open face: eyes and mouth stay visible. Check every tilted frame.
@@ -72,8 +72,12 @@ Also save the project's SCRIPT/BUILD notes to the claude.ai Project.
   this was ("racers hit the nets all the time") → "But this time…" → BAM → **the injuries in detail, the longest part**: what hit
   what, what happened to the body part by part, what was left, why it kills, the rescue or hospital fight → short aftermath and
   a one-line moral. Never "died of multiple injuries"; if the record has no details, say so on air and describe what is on record.
-- Sincere "don't look up the real footage" aside before #1; a pop-culture aside in the worst entry; "Once again…" injury recap;
-  outro moral; sign-off **"And as always, stay in one piece."**
+- Sincere "don't look up the real footage" aside before #1; a pop-culture aside in the worst entry; "Once again…" injury recap
+  (never after the last entry).
+- **Ending (user rule, 2026-12-30): 1-2 sentences, no separate outro.** It grows out of the last words of the final story, and the
+  video stops there: at most ~7 s after the story's last fact, and at most 1 s after the last word. No recap, no moral speech, no
+  advice list, no "extreme sports are…" turn. The sign-off "Stay in one piece." is used only if it fits as the second sentence.
+  Why: in the first video the outro ran 24 s and 39 % of viewers at its start became 6 % by the end.
 - ~1,200-1,300 words ≈ 6-6.5 min at 3.52 words/s with pauses. 8:00+ (mid-roll ads) needs a 4th entry or ~1,650 words.
 - Every claim sourced in SCRIPT.md; unverified claims (including the reference's) are never used.
 - Humour targets situations, never the victims.
@@ -105,7 +109,7 @@ on each title card with a pop; it jolts on every injury beat. Build it as `drawV
 - Voice untouched and on top. SFX ~18 dB under it while it speaks (levelled + ducked), SFX peaks ≥6 dB under the voice peak,
   master −14 LUFS, ≤ −1 dBTP: `audio/mix_long.py` enforces and reports this.
 - A sound for every action, room tone per location, risers and reverse cymbals into title cards and impacts, drones and
-  heartbeats in build-ups, short composed melodic stingers (title cards, tiers, outro). No music bed unless he asks.
+  heartbeats in build-ups, short composed melodic stingers (title cards, tiers, the last line). No music bed unless he asks.
 
 ## Backgrounds (Higgsfield)
 - `generate_image_batch`, model `auto` (gpt_image_2_6), 16:9, resolution 2k, quality high: ~2.75 credits each; preflight the

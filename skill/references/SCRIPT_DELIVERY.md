@@ -37,9 +37,19 @@ never its sentences. Craft notes: `docs/REFERENCE_NOTES.md`.
 3. **Sincere aside before #1:** there is real footage, I'm not showing it, don't look for it, it stays in your head, especially
    if you're young; "that's why I draw these".
 4. **A pop-culture aside** in the worst entry (a game everyone played: "you respawn… In real life, there's no respawn").
-5. **"Once again…" recap** of the worst injuries right after they happen.
-6. **Outro:** "Extreme sports are, well, extreme", nothing wrong with chasing it, one strong contrast line ("Adrenaline makes you
-   feel untouchable. Gravity doesn't."), practical advice, then our sign-off: **"And as always, stay in one piece."**
+5. **"Once again…" recap** of the worst injuries right after they happen, in any entry but the last: after the last one it
+   already sounds like the end, and viewers leave.
+6. **Ending (user rule, 2026-12-30): 1–2 sentences, flowing out of the last words of the final story.** There is no separate
+   outro section.
+   - Take the final story's last fact and turn it into the closing thought with one short line. No new topic, no summary.
+   - Then stop: ≤ ~7 s (≤ 25 words) from the story's last fact to the last word, ≤ 1 s of picture after it.
+   - Cut: a general moral, practical advice, "these three were among the best", "extreme sports are, well, extreme", thanks,
+     asking for a like or a subscription, any phrase that tells the viewer "this is the end".
+   - The sign-off "Stay in one piece." may be the second sentence if it follows naturally; otherwise leave it out.
+   - Example (mountain video): "…and the nets were changed to a much finer mesh, so a ski can never get caught like that again.
+     It only had to go wrong once." End.
+   - Why: the first video's outro was 24 s (5:51–6:15). Retention held at 45–50 % for five minutes, was 39 % when the outro
+     began and 6 % at the end.
 
 ## Voice and style
 - First person host voice, conversational, contractions, short sentences, plain words; small deadpan jokes about the situation,
@@ -51,5 +61,5 @@ never its sentences. Craft notes: `docs/REFERENCE_NOTES.md`.
 ## ElevenLabs v4
 - The whole script as one text in a code block, same words, tags in square brackets only where the delivery changes
   (`[dramatic]` for incident titles, `[calm]` for openings, `[tense]`, `[grim]`, `[somber]`, `[deadpan]` for jokes,
-  `[sincere]` for the aside, `[friendly]` for the sign-off). `[pause]` at most once per entry, right before the punch line.
+  `[sincere]` for the aside). `[pause]` at most once per entry, right before the punch line.
 - No sound-effect or accent tags.

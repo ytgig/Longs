@@ -5,7 +5,7 @@ The full working rules live in `skill/SKILL.md`; this page is the short version.
 ## What a video is
 - 16:9, 1920x1080, ~6 min, a ranked list of 3 true stories (worst last), told by one narrator voice.
 - We say "incidents", never "deaths" (title, hook, host). The hook names what hit them or what they went through, never that they died.
-- Order inside a video: a hook that names the injuries in the first seconds → entry #3 → #2 → a short sincere aside ("don't look up the real footage") → #1 → outro with a takeaway and our sign-off ("stay in one piece").
+- Order inside a video: a hook that names the injuries in the first seconds → entry #3 → #2 → a short sincere aside ("don't look up the real footage") → #1 → ending of 1-2 sentences that grows out of the last story, no separate outro (user rule, 2026-12-30).
 - Delivery is copied from the reference ranking video (devices, not sentences): see `skill/SKILL.md` → Script.
 - Every fact is researched and sourced before the script; nothing from a reference video is reused unverified.
 
@@ -32,6 +32,6 @@ Spec: `skill/references/INJURY_ACCURACY.md`.
 
 ## Sound
 - The narration has priority and is never touched. SFX sit clearly UNDER it (user rule, 2026-12-21: in the look test they covered the narration): ~18 dB below the voice while it speaks, peaks at least 6 dB under the voice peak; louder only in pauses and on impacts. `audio/mix_long.py` enforces it.
-- Risers into title cards and impacts, reverse cymbals, drones and heartbeats in build-ups; short composed melodic stingers (title cards, tiers, outro) are welcome.
+- Risers into title cards and impacts, reverse cymbals, drones and heartbeats in build-ups; short composed melodic stingers (title cards, tiers, last line) are welcome.
 - Music bed: decided with the user.
 Spec: `skill/references/SOUND.md`.
