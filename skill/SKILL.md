@@ -1,13 +1,30 @@
 ---
-name: long-cartoon-ranking
-description: Make a long horizontal ranking video (6-9 min) of real painful deaths or injuries in the user's long-form style - photoreal Higgsfield locations, the Shorts bean-head cartoon cast, a volcano pain meter, accurate cartoon injuries, the user's voice with pauses kept and SFX under it. Use for any long video or "лонг", a ranking of painful deaths or accidents, or "like the mountain deaths video".
+name: long-too-far
+description: Make a long horizontal animated video (8-9 min) for the user's Too Far channel - a true story of a plan that went too far, with the Shorts bean-head cartoon cast in photoreal places, no gore, the user's voice with pauses kept and SFX under it. Use for any long video or "лонг", "Long Too Far", or a ranking like the mountain incidents video.
 ---
 
-# Long cartoon ranking video
+# Long Too Far
 
-A 16:9 video that ranks true, painful incidents (deaths, injuries) worst last. Real-looking places, our cartoon characters,
-and the injuries shown exactly as they happened.
-First video: **The Most Painful Mountain Sports Incidents Ever** (look test 2026-12-13; script v3.1 2026-12-21).
+Long 16:9 animated videos for the user's channel **Too Far** ("2FAR"): true stories that went too far. Real-looking places, our
+cartoon characters. (Until 2027-01-01 this skill was called `long-cartoon-ranking`.)
+
+## Current direction: plans that went too far (user, 2026-12-30)
+This section wins over anything below that contradicts it.
+- **Topic:** a real plan that seemed sensible and went absurdly wrong. First one: the Oregon whale blown up with dynamite in 1970
+  (`projects/exploding-whale/` in the repo).
+- **Neutral, watchable at any age:** no gore, no detailed injuries, no deaths as the point of the story. It is for a general
+  audience; in YouTube Studio it is always set as "not made for kids".
+- **Pure animation** (user, 2027-01-01): no inserted real clips. Footage the user sends is private study material: watch every
+  second of it, take the facts, people, clothes, place, light and order of events, and draw our own shots. Never copy it frame
+  for frame, never reuse the reporter's sentences or voice, never upload, publish or commit it.
+- **Real people say only what is on record.** No invented quotes for them.
+- **Length 8-9 min** (about 1,600-1,750 words), so that mid-roll ads are possible.
+- **Ending:** 1-2 sentences out of the last words of the story (see Script).
+- Thumbnails: `skill/references/THUMBNAILS.md` in the repo; always 1280x720 JPG under 1 MB.
+- **Only for rankings of painful incidents** (the first video's format): the injury rules, the "incidents" wording, the volcano as a
+  pain meter, the "don't look up the footage" aside, "3+ entries, worst last". Everything else below applies to every long.
+
+First video (ranking format): **The Most Painful Mountain Sports Incidents Ever** (look test 2026-12-13; script v3.1 2026-12-21).
 
 Everything lives in the GitHub repo **ytgig/Longs** (`https://github.com/ytgig/Longs.git`). Attach it with add_repo, clone it, and read it first. Save every step there (commit + push):
 - `skill/references/` — the full specs: VOLCANO_METER.md, INJURY_ACCURACY.md, SOUND.md, SCRIPT_DELIVERY.md.
@@ -39,7 +56,7 @@ Also save the project's SCRIPT/BUILD notes to the claude.ai Project.
 - Answer him in Russian; the video is in English.
 
 ## User rules
-- 16:9, 1920x1080, 30 fps; ~6-9 min; 3+ entries, worst last.
+- 16:9, 1920x1080, 30 fps; 8-9 min. Rankings: 3+ entries, worst last.
 - **Locations are always real-life, photoreal** (Higgsfield plates). Only the characters and their injuries are cartoon.
   Vehicles and big props are realistic cut-outs (transparent PNGs).
 - **The place before the incident is never the place of the incident** (user rule, 2026-12-25). They are two different timelines:

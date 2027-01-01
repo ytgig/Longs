@@ -1,7 +1,7 @@
 # Exploding whale, Florence, Oregon, 1970: research (2026-12-30)
 
 New direction for the longs (user, 2026-12-30): "plans that went too far": true, neutral, no gore, watchable at any age, general audience (never "made for kids").
-First topic: the Oregon whale. The user wants to mix our animation with real footage; he supplies the frames and says where they go once there is a script.
+First topic: the Oregon whale. **Pure animation, no inserted footage (user, 2027-01-01).** He sends the unedited film for study only: facts, people, clothes, place, order of events.
 
 ## Footage
 | What | Where |

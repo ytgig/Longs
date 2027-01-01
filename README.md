@@ -18,7 +18,7 @@ injury accuracy, the volcano meter, host, title cards, sound levels, backgrounds
 only what is specific to one video (its script, plates, scenes).
 
 ## Skill and base
-- `skill/SKILL.md` — the **long-cartoon-ranking** skill: how we make these long videos end to end. Specs in `skill/references/`:
+- `skill/SKILL.md` — the **long-too-far** skill (called long-cartoon-ranking until 2027-01-01): how we make these long videos end to end. Specs in `skill/references/`:
   the volcano pain meter, injury accuracy, sound (SFX under the voice), script delivery copied from the reference.
 - `base/cartoon-3d-short/` — the shorts skill this one is built on (SKILL.md, templates, text reports). The reference frames and
   contact sheets are deliberately not included (private study material).
