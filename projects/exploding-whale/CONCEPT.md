@@ -1,24 +1,31 @@
-# Exploding whale: concept (updated 2027-01-01, evening)
+# Exploding whale: concept (updated 2027-01-01, late evening)
 
-Rule for every long (user): **title, thumbnail, script and pictures are thought out together, before the script**, and must fit each other logically.
+Rules for every long (user):
+- **Title, thumbnail, script and pictures are thought out together, before the script**, and must fit each other logically.
+- **The hook must not let the viewer guess the ending** (2027-01-01). It says what they were up against, that nothing worked, and that the last idea went much further than anyone expected. What exactly happened stays open. The same goes for the thumbnail, the title cards and the YouTube chapter names.
 
 ## Agreed
-- Format: a play acted by our characters, one narrator off screen (the user's voice), a few short real quotes, the mascot 3-4 times for a few seconds. Pure animation.
-- The film has been watched; script v1 is in SCRIPT.md, waiting for the user's approval. Nothing is animated before that.
+- Format: a play acted by our characters, one narrator off screen (the user's voice), a few short real quotes, the mascot a few times for a few seconds. Pure animation.
+- Script v2 is in SCRIPT.md (v1 was turned down because of the hook: it gave away the car). Nothing is animated before he approves it.
+
+## Hook
+- User's idea: they tried to move it by hand, with an excavator, tied to a car, nothing worked, only dynamite was left; everyone thought it would not fly far, and it flew incredibly far.
+- On record nobody tried to push, drag or dig it out; the options were only discussed. So the gags are done by our mascot and the narrator does not claim them as fact ("You tie it to a truck, and you lose the bumper").
+- The car is out of the hook. In the story it first appears as one more joke about the crowd ("a whale of a deal"), not as "remember this".
 
 ## Thumbnail
-- **Main (the user's second idea, he likes it more, so do I):** the car with its crushed roof, the owner with bulging eyes, a giant piece of whale on the roof, the label WHALE MEAT. One object, one face, two words: reads on a phone at once.
-  - The user's own objection: a piece alone does not read as a whale. Fix: the label, grey skin with pink blubber, and the rest of the whale small in the back on the beach in the smoke of the blast (true: most of it stayed there).
-  - Not the tail on the car: it would read best, but the tail really stayed on the beach.
-- **Test B (THE PLAN / THE RESULT):** two halves. The user: a piece of whale does not work here, the whole whale wrapped in dynamite must be seen. So the left half is the whole whale.
-- The user will send expectation/reality and before/after thumbnails to study. Asked for 5-7, plus 3-4 of the "one object, one shocked face, one label" kind.
+- **Main (the user's third idea):** seen from behind: a man stands next to his car and looks up; over the horizon, above a small town, a gigantic piece of whale comes down like a meteor, it looks like the end of the world. Label WHALE MEAT (not "whales meat").
+  - The car is whole: the picture asks "will it hit?" and does not answer.
+  - The piece is openly exaggerated, so it can carry the whale's tail: reads as a whale at once.
+  - From behind there is no face: hands on his head give the emotion.
+  - Only the scale and the angle come from the reference video he will send (a game event); nothing of its character.
+- **Test B:** the same man and car, many pieces falling like a meteor shower with smoke trails.
+- Dropped: the crushed car and THE PLAN / THE RESULT, both show the ending.
+- He sends reference thumbnails and the event video first; the thumbnail is drawn after that.
 - No swearing (ads, all ages).
 
 ## Title
-- User: two separate sentences do not sound together; he wants one catchy sentence whose end can repeat in every video.
-- **Proposed: They Blew Up a Dead Whale and It Went Too Far** (his own example, cleaned up). Double meaning: the piece literally flew too far, onto the car in the thumbnail. Series formula: "[They did X] and It Went Too Far".
-- Alternative from his "why people never…" idea: **Why Nobody Blows Up Dead Whales Anymore.**
-- "Dead" stays: without it, it sounds as if a living animal was blown up.
+- **They Blew Up a Dead Whale and It Went Too Far** (proposed, he has not objected). Series formula: "[They did X] and It Went Too Far". Spare: Why Nobody Blows Up Dead Whales Anymore.
 
 ## Secret kept until the end
-The car belongs to the man who warned them. Not in the title, thumbnail or hook. Fair clue: the same cream cardigan sleeve takes the keys in part 9.
+A piece hits a car, and the car belongs to the man who warned them. Not in the title, thumbnail, hook or chapter names. Fair clue: the cream cardigan sleeve that takes the keys.
