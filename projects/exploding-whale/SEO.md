@@ -20,7 +20,7 @@ This is the true story of the most famous bad idea in Oregon.
 6:52 "It went just exactly right"
 7:31 The last piece
 
-Sources: The Register-Guard (1970), KATU News (1970), Oregon Historical Society, Oregon Encyclopedia.
+Sources: The Register-Guard (1970), KATU News (1970), The Register-Guard (2008), Oregon Historical Society.
 
 Everything here is animated. Quotes are from the newspaper and TV reports of the time.
 
