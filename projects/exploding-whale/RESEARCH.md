@@ -20,6 +20,7 @@ The crushed car is in the same film (archive blog), timecode not seen yet.
 ## Rights: NOT free to use
 - Shot by KATU (owner: Sinclair Broadcast Group). KATU gave the original film to the Oregon Historical Society; a gift of the film does not by itself pass on the copyright.
 - The society says it does not hold copyright to everything it keeps, and that clearing rights is up to the user. The rights line on this item's page was not seen: check it.
+- **KATU licensing contact (KATU's contact page, checked 2027-01-01):** Sinclair Content Sales, the single point of contact for content use and licensing. Joe DeFeo, Director. Contentsales@sbgtv.com, +1 410 568 1795, sinclaircontentsales.com. Letter drafted for the user on 2027-01-01; he sends it himself. Ask the archive for the unedited film only after Sinclair agrees.
 - Film orders and questions: film.orders@ohs.org. Service fee $80 per hour of work, licence separate. KATU has to be asked too.
 - Without permission: a Content ID claim (money goes to the owner) or a strike is possible. Never use the reporter's voice or the whole blast in one piece.
 
