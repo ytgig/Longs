@@ -6,13 +6,18 @@ Rules for every long (user):
 
 ## Agreed
 - Format: a play acted by our characters, one narrator off screen (the user's voice), a few short real quotes, the mascot a few times for a few seconds. Pure animation.
-- Script v4 is in SCRIPT.md. Nothing is animated before he approves it.
+- Script v5 is in SCRIPT.md. Nothing is animated before he approves it.
 
-## Opening (user, 2027-01-01 23:20): no hook, a plain introduction
-- A few sentences and straight into the story: a dead whale washed up, nobody knew how to get rid of it, and if it stays, it stinks. More compact than a separate hook. There is no "The whale" title card any more.
-- Turned down before: v1 (the hook gave away the car), v3 (the mystery of the phone call).
-- The opening gives no hint of the ending. His gags (pushing by hand, bulldozer, rope to a truck) come right after it, done by the mascot: on record nobody tried that.
-- The car is mentioned for the first time when it is hit. No "remember this" before it.
+## Story spine (user, 2027-01-01 23:27)
+- Everything hangs on Walter: he has just bought a new car, from a dealer whose slogan has the word whale in it; he is the one who warns them about the dynamite; in the end a piece of whale flattens that very car.
+- The car, the slogan and the warning are told before the blast, in a natural way; the crush itself is shown only at the very end.
+- **The video ends on the crushed car.** Before it: no gulls came, the big pieces were buried. Nothing after it: no rental car, no insurance agent, no check, no promotion, no park, no 1979 whales ("boring, not needed").
+- Last words: "But the dealer did promise him a whale of a deal. And that's exactly what he got."
+- "Whale" was in the dealer's slogan, not in its name (Dunham Olds).
+
+## Opening: no hook, a plain introduction
+- A dead whale washed up, nobody knew how to get rid of it, and if it stays, it stinks. Then straight into the story. v1 (gave the car away) and v3 (mystery phone call) were turned down.
+- His gags (pushing by hand, bulldozer, rope to a truck) are done by the mascot: on record nobody tried that.
 
 ## Thumbnail
 - **Main (the user's third idea):** a man from behind looks up; over the horizon, above a small town, a gigantic piece of whale comes down like a meteor, it looks like the end of the world. Label WHALE MEAT (not "whales meat").
@@ -29,4 +34,4 @@ Rules for every long (user):
 - **They Blew Up a Dead Whale and It Went Too Far** (proposed, he has not objected). Series formula: "[They did X] and It Went Too Far". Spare: Why Nobody Blows Up Dead Whales Anymore.
 
 ## Secret kept until the end
-A piece hits a car, and the car belongs to the man who warned them. Not in the title, thumbnail, opening or chapter names, and the car is not mentioned at all before it is hit.
+That a piece hits Walter's car. The purchase is told at 0:55 as a cheerful side story, and Walter's warning at 4:20 makes it look as if that was his part in the story. Not in the title, thumbnail, title cards or chapter names.

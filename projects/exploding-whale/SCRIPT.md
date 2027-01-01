@@ -1,6 +1,6 @@
-# They Blew Up a Dead Whale and It Went Too Far: сценарий v4 (2027-01-01)
+# They Blew Up a Dead Whale and It Went Too Far: сценарий v5 (2027-01-01)
 
-**1604 слов, примерно 8:22** с паузами (темп измерен по первому видео). Голос один, твой. Текст в кавычках персонаж на экране «говорит» ртом, но читаешь его тоже ты.
+**1605 слов, примерно 8:23** с паузами (темп измерен по первому видео). Голос один, твой. Текст в кавычках персонаж на экране «говорит» ртом, но читаешь его тоже ты.
 
 Шкала в углу вместо вулкана: NORMAL → WEIRD → BAD IDEA → TOO FAR. Титров четыре: THE PLAN, THE WARNING, THE BLAST, THE LAST PIECE.
 
@@ -22,7 +22,15 @@ And the smell wasn't even the worst part. A dead whale fills up with gas, like a
 
 *Шкала:* дёргается на ХЛОП
 
-## 3. The road guys (0:55)
+## 3. Walter's great week (0:55)
+
+Meanwhile, about an hour away, a man named Walter Umenhofer was having a great week. He worked for a charcoal company, and he'd just bought himself a car. A brand new Oldsmobile. Long, shiny, and it still had that new car smell. He got it from a dealer whose slogan was, "Come to us for a whale of a deal." I promise, I'm not making that up. We'll come back to Walter. Right now, we have a whale to get rid of.
+
+*В кадре:* Солнечный автосалон с флажками и шариками. Уолтер (очки, седой ёжик, кремовая кофта) получает ключи, гладит крышу, нюхает сиденье и уезжает счастливый, на антенне болтается флажок автосалона.
+
+*Шкала:* NORMAL
+
+## 4. The road guys (1:20)
 
 Now here's where it gets weird. Back then, Oregon's beaches were run by the State Highway Division. The people who build roads. So when the local port had a whale to get rid of, they had to call the road guys. They spent a whole day trying to work out what to do. Nobody in the office could remember anyone ever dealing with a whale. And the boss, the man who would normally decide? He'd gone hunting. So the whale landed on his assistant's desk. An engineer named George Thornton. And George knew a lot about roads.
 
@@ -30,7 +38,7 @@ Now here's where it gets weird. Back then, Oregon's beaches were run by the Stat
 
 *Шкала:* стрелка на WEIRD
 
-## 4. Four normal ideas (1:25)
+## 5. Four normal ideas (1:51)
 
 To be fair to George, he started with the normal ideas. Option one. Bury it. He told the newspaper why that wouldn't work. "You can't bury it because these things have a tendency to just get uncovered again." The tide digs it up, and now you have the same whale, just older. Option two. Cut it into pieces. Somebody would have to stand there and do it, and nobody wanted to be that somebody. Option three. Burn it. Eight tons of wet whale on a wet beach. Good luck. Option four. They looked for a factory that would take it and turn it into fertilizer. Not one factory wanted it.
 
@@ -38,7 +46,7 @@ To be fair to George, he started with the normal ideas. Option one. Bury it. He 
 
 *Шкала:* WEIRD
 
-## 5. It's a boulder (2:00)
+## 6. It's a boulder (2:25)
 
 So what does a road crew do when something huge is in the way and it won't move? If it's a boulder, they blow it up. And at some point, George looked at that whale, and he saw a boulder.
 
@@ -46,39 +54,39 @@ So what does a road crew do when something huge is in the way and it won't move?
 
 *Шкала:* прыжок на BAD IDEA
 
-## 6. The Plan (2:12)
+## 7. The Plan (2:38)
 
-The plan. And on paper, it was beautiful. You dig holes under the whale, on the land side. You fill them with dynamite. The blast throws everything out toward the ocean, in tiny little pieces. The seagulls and the crabs eat the pieces, and in a few days, you have a clean beach. They even asked the Navy about it. And on the day, a TV reporter asked George, on camera, if it was going to work. "Well, I'm confident that it'll work." Then he said there was just one thing they weren't sure about. How much dynamite it would take. That's the one thing you have to be sure about. And if any big chunks were left over? Then they'd possibly set off another charge. So the backup plan for the dynamite was more dynamite.
+The plan. And on paper, it was beautiful. You dig holes under the whale, on the land side. You fill them with dynamite. The blast throws everything out toward the ocean, in tiny little pieces. Nothing comes back toward the land. The seagulls and the crabs eat the pieces, and in a few days, you have a clean beach. They even asked the Navy about it. And on the day, a TV reporter asked George, on camera, if it was going to work. "Well, I'm confident that it'll work." Then he said there was just one thing they weren't sure about. How much dynamite it would take. That's the one thing you have to be sure about. And if any big chunks were left over? Then they'd possibly set off another charge. So the backup plan for the dynamite was more dynamite.
 
 *В кадре:* Титр THE PLAN. План показан милым рисунком на бумаге: стрелочки в море, чайки с салфетками, сверкающий пляж. Потом настоящий пляж: репортёр с большим микрофоном, Джордж отвечает, сзади пацан в полосатой кофте пинает песок.
 
 *Шкала:* BAD IDEA
 
-## 7. Dynamite delivery (2:55)
+## 8. Dynamite delivery (3:22)
 
-Thursday, November 12th. The sun was out, and a bulldozer came rolling down the beach with the dynamite in its bucket. And one of the workers was sitting on top of it. You can see it in the original film. He's just sitting back on the boxes with his legs stretched out, like it's a couch. Twenty cases. Fifty pounds each. That's a thousand pounds of explosives, for an animal that was already dead.
+On Wednesday, while they were getting ready, somebody cut off a piece of the whale's jaw and walked away with the teeth. The newspaper said the thief was "apparently human." On Thursday, November 12th, the sun was out, and a bulldozer came rolling down the beach with the dynamite in its bucket. And one of the workers was sitting on top of it. You can see it in the original film. He's just sitting back on the boxes with his legs stretched out, like it's a couch. Twenty cases. Fifty pounds each. That's a thousand pounds of explosives, for an animal that was already dead.
 
-*В кадре:* Жёлтый бульдозер на гусеницах, за рулём дед в кепке, в ковше на красно-жёлтых коробках развалился рабочий в каске. Наехали на кочку: подпрыгнули коробки, рабочий и камера; все замерли; ничего; поехали дальше.
+*В кадре:* Ночь, кто-то на цыпочках уходит от кита с мешком зубов. Утро: жёлтый бульдозер на гусеницах, за рулём дед в кепке, в ковше на красно-жёлтых коробках развалился рабочий в каске. Наехали на кочку: подпрыгнули коробки, рабочий и камера; все замерли; ничего; поехали дальше.
 
 *Шкала:* BAD IDEA, стрелка ползёт
 
-## 8. The picnic (3:18)
+## 9. The picnic (3:55)
 
-It took the crew almost two hours to dig the holes and pack it all in. And while they worked, the dunes filled up with people. About seventy-five of them. One couple brought a blanket. One guy brought a thermos of coffee. One woman even asked if they could wait until Monday, so the weekend visitors wouldn't miss it. It was basically a picnic, with half a ton of dynamite.
+It took the crew almost two hours to dig the holes and pack it all in. And while they worked, the dunes filled up with people. About seventy-five of them, and almost everyone had a camera. One couple brought a blanket. One guy brought a thermos of coffee. One woman even asked if they could wait until Monday, so the weekend visitors wouldn't miss it. It was basically a picnic, with half a ton of dynamite.
 
 *В кадре:* Дюны с жёлтой травой: пара на бревне с жёлтым пледом, мужик с зелёным термосом, фотограф с железным кофром, чёрная собака, пацан в полоску. На фоне в песок уходит коробка за коробкой.
 
 *Шкала:* BAD IDEA
 
-## 9. The Warning (3:40)
+## 10. The Warning (4:19)
 
-The warning. One man on that beach wasn't enjoying the picnic. His name was Walter Umenhofer. He worked for a charcoal company, and he was in Florence for a meeting. Except the man he was supposed to meet had gone to look at the whale. So Walter went to look at the whale too. And Walter knew explosives. He'd trained with them in the military. So when he saw twenty cases of dynamite go by, he had one reaction. "That's gonna kill someone."
+The warning. And this is where Walter comes back. He'd driven his new car out to Florence for a meeting. Except the man he was supposed to meet had gone to look at the whale. So Walter parked, and walked over the dunes to look for him. And that's when twenty cases of dynamite rolled right past him. Everyone else on that beach saw a show. Walter saw a problem. Because he'd trained with explosives in the military. And he had one reaction. "That's gonna kill someone."
 
-*В кадре:* Титр THE WARNING. Пустой кабинет, записка на двери, Уолтер вздыхает и смотрит в сторону пляжа. Уолтер: очки, седой ёжик, кремовая кофта. Мимо едет бульдозер с коробками, его голова медленно поворачивается следом, улыбка сползает. Короткий кадр из армии.
+*В кадре:* Титр THE WARNING. Пустой кабинет, записка на двери. Уолтер на прощание похлопывает машину по крыше и уходит за дюну. Мимо него едет бульдозер с коробками, голова медленно поворачивается следом, улыбка сползает. Короткий кадр из армии.
 
 *Шкала:* BAD IDEA мигает
 
-## 10. Exactly enough to throw it (4:06)
+## 11. Exactly enough to throw it (4:46)
 
 He told the people in charge they had way too much. Not twenty cases. Twenty sticks. And here's the problem he saw. Use a little dynamite, and you push the whale into the sea in one piece. Use a mountain of it, and you turn the whale into tiny bits. But this was right in the middle. Too much to push a whale. Not enough to shred a whale. Exactly enough to throw a whale. They weren't interested. Everyone would be far away on the dunes, they said. So Walter made a decision. If everyone was going to be far away, he was going to be farther.
 
@@ -86,15 +94,15 @@ He told the people in charge they had way too much. Not twenty cases. Twenty sti
 
 *Шкала:* у самой черты TOO FAR
 
-## 11. The Blast (4:39)
+## 12. The Blast (5:20)
 
-The blast. By mid-afternoon, everything was ready. A deputy walked the crowd back to the dunes, a quarter of a mile from the whale. That's more than four football fields. Two men unrolled a giant spool of wire across the sand. And at the end of it was a green box with a handle on top, exactly like in the cartoons. Then it got quiet. Just the waves, and the seagulls, waiting for lunch. Seventy-five people, staring at one whale. At a quarter to four, George gave the signal.
+The blast. By mid-afternoon, everything was ready. A deputy walked the crowd back to the dunes, a quarter of a mile from the whale. That's more than four football fields. Two men unrolled a giant spool of wire across the sand. And at the end of it was a green box with a handle on top, exactly like in the cartoons. The crew waved their hard hats and shouted that everything was clear. Then it got quiet. Just the waves, and the seagulls, waiting for lunch. Seventy-five people, staring at one whale. At a quarter to four, George gave the signal.
 
-*В кадре:* Титр THE BLAST. Полицейский в тёмно-зелёном и белой каске отгоняет людей. Двое несут жёлтую катушку вверх по дюне. Зелёная коробка с ручкой. Лица по одному, чайка с салфеткой. Джордж поднимает руку. Тишина. Ручка идёт вниз.
+*В кадре:* Титр THE BLAST. Полицейский в тёмно-зелёном и белой каске отгоняет людей. Двое несут жёлтую катушку вверх по дюне. Зелёная коробка с ручкой. Рабочие машут касками. Лица по одному, чайка с салфеткой. Джордж поднимает руку. Тишина. Ручка идёт вниз.
 
 *Шкала:* трясётся у красной черты
 
-## 12. Up, and back down (5:07)
+## 13. Up, and back down (5:52)
 
 And it was incredible. A tower of sand and smoke and whale, a hundred feet high. People were cheering. It was all going up, exactly like the plan. And then, one by one, they stopped cheering. Because the plan said it would fall in the ocean. And a lot of it was not going toward the ocean.
 
@@ -102,53 +110,29 @@ And it was incredible. A tower of sand and smoke and whale, a hundred feet high.
 
 *Шкала:* TOO FAR
 
-## 13. Whale rain (5:25)
+## 14. Whale rain (6:09)
 
-At first, you could only hear it. Wet, heavy slaps, hitting the sand. Small pieces. Then pieces that were not small. People screamed, and everybody ran. The reporter ran. The cameraman ran. Chunks of whale were flying right over their heads. And then came the rain. A fine, pink, stinking drizzle, coming down on everything. On the hats. On the cameras. On the blanket. Probably in the coffee. And now the miracle. Seventy-five people, half a ton of dynamite, a whale falling out of the sky, and nobody was hurt. Not one person. But one piece hadn't come down yet.
+At first, you could only hear it. Wet, heavy slaps, hitting the sand. Small pieces. Then pieces that were not small. People screamed, and everybody ran. The reporter ran. The cameraman ran. Chunks of whale were flying right over their heads. And then came the rain. A fine, pink, stinking drizzle, coming down on everything. On the hats. On the cameras. On the blanket. Probably in the coffee. Even Walter, who had made sure to stand well out of the way, was covered in it. And that smell stayed on people until they washed themselves, their clothes, and their cars. But here's the miracle. Seventy-five people, half a ton of dynamite, a whale falling out of the sky, and nobody was hurt. Not one person.
 
-*В кадре:* Куски серой кожи с розовым жиром (чистые, как толстая резина) шлёпаются в песок, каждый раз ближе. Все бегут на камеру. Розовая морось; мужик смотрит в кружку, туда падает маленький «плюх». Все стоят розовые, щупают себя, большой палец вверх. Сверху свист, и все снова медленно поднимают глаза.
+*В кадре:* Куски серой кожи с розовым жиром (чистые, как толстая резина) шлёпаются в песок, каждый раз ближе. Все бегут на камеру. Розовая морось; мужик смотрит в кружку, туда падает маленький «плюх». Уолтер стоит дальше всех, открывает зонтик, поздно: он тоже розовый. Все щупают себя, большой палец вверх.
 
 *Шкала:* TOO FAR, стрелка бьётся в упор
 
-## 14. The Last Piece (5:57)
+## 15. No seagulls (6:49)
 
-The last piece. While everyone was running, this one was still flying. Over the beach. Over the dunes. Over everybody's heads. A slab of whale three feet wide, about three hundred pounds. It flew for a quarter of a mile, all the way to a parking lot behind the dunes. And there, it had plenty to choose from. Old pickups. A dump truck. It picked a brand new Oldsmobile. It came down right on the roof. The roof folded in, and the back seats went down to the floor. The owner had just bought it, from a dealer whose slogan was, "Come to us for a whale of a deal." I promise, I'm not making that up. His whale of a deal had just been hit by a whale.
+When the smoke cleared, George went to see how it turned out. Where the whale used to be, there was a giant hole in the sand. And next to the hole, there was still a whole lot of whale. And the seagulls? The newspaper had promised them an eight-ton feast. Not one of them showed up. The blast had scared them away, and the pieces were way too big for them anyway. So George told the newspaper how he thought it went. "It went just exactly right." Then the bulldozer came back, pushed the big pieces into the sand, and buried them. They buried them. That was option one. But there was one piece they didn't have to bury. Because it never landed on the beach.
 
-*В кадре:* Титр THE LAST PIECE. Полёт куска в замедлении, тень бежит по траве, людям, дороге. Вид от куска: пикап, пикап, самосвал и чистая блестящая крыша. УДАР. Пыль. Короткая вставка: автосалон с флажками, счастливая рука берёт ключи, лица не видно. Снова парковка, флажок автосалона на антенне сгибается.
+*В кадре:* Золотой вечер. Джордж в розовых точках подходит к воронке, за ней большая часть кита. Для чаек накрыт длинный стол с салфетками, он пустой, падает одно перо. Джордж показывает большой палец. Бульдозер ровняет песок. Маскот стирает крест у пункта один и ставит галочку. Рабочий считает куски на пальцах, одного не хватает, он медленно смотрит в небо.
+
+*Шкала:* TOO FAR, стрелка дрожит
+
+## 16. The Last Piece (7:28)
+
+The last piece. While everyone was running, this one was still flying. Over the beach. Over the dunes. Over everybody's heads. A slab of whale three feet wide, about three hundred pounds. Imagine a big refrigerator falling out of the sky, except the refrigerator is made of whale. It flew for a quarter of a mile, all the way to a parking lot behind the dunes. And there, it had plenty to choose from. It could have hit the road. It could have hit one of the old pickups, or the dump truck. It picked Walter's car. It came down right on the roof. The roof folded in, and the back seats went down to the floor. The one man who had warned them. The one car he had just bought. And Walter came back over the dune with the keys in his hand, looked at it, and said, "My insurance company's never going to believe this." But the dealer did promise him a whale of a deal. And that's exactly what he got.
+
+*В кадре:* Титр THE LAST PIECE. Плёнка отматывается назад, снова взрыв. Полёт куска в замедлении, на секунду он превращается в холодильник и обратно, тень бежит по траве, людям, дороге. Вид от куска: пикап, пикап, самосвал и чистая блестящая крыша с флажком автосалона. БАМС, крыша. БАМС, сиденья. БАМС, отваливается колесо. Пыль. Уолтер с ключами в руке и огромными глазами, принюхивается: запаха новой машины больше нет. На последних словах флажок на антенне медленно сгибается, через секунду чёрный экран.
 
 *Шкала:* стрелка отламывается и улетает
-
-## 15. The owner (6:37)
-
-A worker in a hard hat started shoveling it off. And then the owner came walking over the dune to get his car. It was Walter. The man who had warned them. He'd made sure to stand well out of the way. He just hadn't moved his car. So he stood there, watching a stranger shovel whale off it, and he said, "My insurance company's never going to believe this." And he was right. He picked up the phone, told his insurance agent the truth, and the agent just laughed.
-
-*В кадре:* Ботинки, брюки, рукав кремовой кофты с ключами и наконец лицо: Уолтер с огромными глазами. Все медленно поворачиваются к Джорджу. Скребёт лопата. Стык: экран пополам, Уолтер в розовых точках у телефона, агент ржёт так, что сползает со стула.
-
-*Шкала:* сломана, торчит пружина
-
-## 16. It went exactly right (7:05)
-
-Back on the beach, George went to see how it turned out. Where the whale used to be, there was a giant hole in the sand. And next to the hole, there was still a whole lot of whale. And the seagulls? The entire cleanup crew? Gone. The blast scared them off, and the pieces were too big for them anyway. So George told the newspaper how he thought it went. "It went just exactly right." Except for the hole, he said. The blast had dug down into the sand, instead of throwing the whale out to sea. Then the bulldozer came back, pushed what was left into the ground, and buried it. They buried it. That was option one.
-
-*В кадре:* Золотой вечер. Джордж в розовых точках подходит к воронке, за ней большая часть кита. Пустое небо, падает одно перо. Джордж показывает большой палец. Бульдозер ровняет песок. Маскот 4 (3 сек): тот же планшет, стирает крест у пункта один и ставит галочку.
-
-*Шкала:* сломана, дёргается
-
-## 17. What happened to everyone (7:43)
-
-Walter and a friend had to rent a car to get home. The friend's wife hosed him down before she'd let him in the house. Walter's Oldsmobile sat under a tarp, because days later, it still stank of whale. But eleven days after the blast, he got a check for the full price of the car. And George Thornton? He got promoted. And in 2020, when Florence had a new park, people voted on the name. They chose Exploding Whale Memorial Park.
-
-*В кадре:* Двор в сумерках: друг стоит по стойке смирно у двери, его поливают из шланга. Машина под брезентом, кот понюхал и ушёл. Конверт с чеком. Джордж за столом побольше, на нём игрушечный кит. Солнечный парк, люди в костюмах китов.
-
-*Шкала:* стрелку приклеивают скотчем
-
-## 18. The end (8:09)
-
-But my favorite part happened in 1979. Forty-one sperm whales washed up on a beach near Florence. Forty-one. And this time, nobody called for dynamite. They burned them, and they buried them. Because everyone in Oregon already knew how far one whale can go.
-
-*В кадре:* Тот же берег девять лет спустя, другой свет, киты в ряд до горизонта. Молодой инженер медленно поднимает руку с динамитной шашкой, вся бригада, не глядя, опускает ему руку. На последних словах смятая крыша Oldsmobile, через секунду чёрный экран.
-
-*Шкала:* снова NORMAL, стрелка съезжает на одно деление
 
 ---
 
@@ -159,37 +143,33 @@ But my favorite part happened in 1979. Forty-one sperm whales washed up on a bea
 
 [serious] And the smell wasn't even the worst part. A dead whale fills up with gas, like a balloon. In Taiwan, in 2004, they put one on a truck and drove it through the middle of a city. [deadpan] And on the way, it exploded. By itself. Shops, cars, people on the sidewalk, all covered in whale. [serious] So this one had to go. [amused] But how do you get rid of eight tons of whale? Push it, and nothing happens. Tie it to a truck, and you lose the bumper.
 
+[warm] Meanwhile, about an hour away, a man named Walter Umenhofer was having a great week. He worked for a charcoal company, and he'd just bought himself a car. A brand new Oldsmobile. Long, shiny, and it still had that new car smell. [amused] He got it from a dealer whose slogan was, "Come to us for a whale of a deal." I promise, I'm not making that up. [casual] We'll come back to Walter. Right now, we have a whale to get rid of.
+
 [amused] Now here's where it gets weird. Back then, Oregon's beaches were run by the State Highway Division. The people who build roads. So when the local port had a whale to get rid of, they had to call the road guys. They spent a whole day trying to work out what to do. Nobody in the office could remember anyone ever dealing with a whale. And the boss, the man who would normally decide? [deadpan] He'd gone hunting. So the whale landed on his assistant's desk. An engineer named George Thornton. And George knew a lot about roads.
 
 [calm] To be fair to George, he started with the normal ideas. Option one. Bury it. He told the newspaper why that wouldn't work. "You can't bury it because these things have a tendency to just get uncovered again." The tide digs it up, and now you have the same whale, just older. Option two. Cut it into pieces. Somebody would have to stand there and do it, and nobody wanted to be that somebody. Option three. Burn it. Eight tons of wet whale on a wet beach. [deadpan] Good luck. Option four. They looked for a factory that would take it and turn it into fertilizer. Not one factory wanted it.
 
 [curious] So what does a road crew do when something huge is in the way and it won't move? If it's a boulder, they blow it up. [deadpan] And at some point, George looked at that whale, and he saw a boulder.
 
-[dramatic] The plan. [confident] And on paper, it was beautiful. You dig holes under the whale, on the land side. You fill them with dynamite. The blast throws everything out toward the ocean, in tiny little pieces. The seagulls and the crabs eat the pieces, and in a few days, you have a clean beach. They even asked the Navy about it. And on the day, a TV reporter asked George, on camera, if it was going to work. "Well, I'm confident that it'll work." [deadpan] Then he said there was just one thing they weren't sure about. How much dynamite it would take. [pause] That's the one thing you have to be sure about. And if any big chunks were left over? Then they'd possibly set off another charge. So the backup plan for the dynamite was more dynamite.
+[dramatic] The plan. [confident] And on paper, it was beautiful. You dig holes under the whale, on the land side. You fill them with dynamite. The blast throws everything out toward the ocean, in tiny little pieces. Nothing comes back toward the land. The seagulls and the crabs eat the pieces, and in a few days, you have a clean beach. They even asked the Navy about it. And on the day, a TV reporter asked George, on camera, if it was going to work. "Well, I'm confident that it'll work." [deadpan] Then he said there was just one thing they weren't sure about. How much dynamite it would take. [pause] That's the one thing you have to be sure about. And if any big chunks were left over? Then they'd possibly set off another charge. So the backup plan for the dynamite was more dynamite.
 
-[matter-of-fact] Thursday, November 12th. The sun was out, and a bulldozer came rolling down the beach with the dynamite in its bucket. [amused] And one of the workers was sitting on top of it. You can see it in the original film. He's just sitting back on the boxes with his legs stretched out, like it's a couch. Twenty cases. Fifty pounds each. That's a thousand pounds of explosives, [deadpan] for an animal that was already dead.
+[amused] On Wednesday, while they were getting ready, somebody cut off a piece of the whale's jaw and walked away with the teeth. The newspaper said the thief was "apparently human." [matter-of-fact] On Thursday, November 12th, the sun was out, and a bulldozer came rolling down the beach with the dynamite in its bucket. [amused] And one of the workers was sitting on top of it. You can see it in the original film. He's just sitting back on the boxes with his legs stretched out, like it's a couch. Twenty cases. Fifty pounds each. That's a thousand pounds of explosives, [deadpan] for an animal that was already dead.
 
-[playful] It took the crew almost two hours to dig the holes and pack it all in. And while they worked, the dunes filled up with people. About seventy-five of them. One couple brought a blanket. One guy brought a thermos of coffee. One woman even asked if they could wait until Monday, so the weekend visitors wouldn't miss it. [deadpan] It was basically a picnic, with half a ton of dynamite.
+[playful] It took the crew almost two hours to dig the holes and pack it all in. And while they worked, the dunes filled up with people. About seventy-five of them, and almost everyone had a camera. One couple brought a blanket. One guy brought a thermos of coffee. One woman even asked if they could wait until Monday, so the weekend visitors wouldn't miss it. [deadpan] It was basically a picnic, with half a ton of dynamite.
 
-[dramatic] The warning. [calm] One man on that beach wasn't enjoying the picnic. His name was Walter Umenhofer. He worked for a charcoal company, and he was in Florence for a meeting. Except the man he was supposed to meet had gone to look at the whale. So Walter went to look at the whale too. [serious] And Walter knew explosives. He'd trained with them in the military. So when he saw twenty cases of dynamite go by, he had one reaction. "That's gonna kill someone."
+[dramatic] The warning. [calm] And this is where Walter comes back. He'd driven his new car out to Florence for a meeting. Except the man he was supposed to meet had gone to look at the whale. So Walter parked, and walked over the dunes to look for him. And that's when twenty cases of dynamite rolled right past him. [serious] Everyone else on that beach saw a show. Walter saw a problem. Because he'd trained with explosives in the military. And he had one reaction. "That's gonna kill someone."
 
 [matter-of-fact] He told the people in charge they had way too much. Not twenty cases. Twenty sticks. And here's the problem he saw. Use a little dynamite, and you push the whale into the sea in one piece. Use a mountain of it, and you turn the whale into tiny bits. But this was right in the middle. Too much to push a whale. Not enough to shred a whale. [deadpan] Exactly enough to throw a whale. [dry] They weren't interested. Everyone would be far away on the dunes, they said. So Walter made a decision. If everyone was going to be far away, he was going to be farther.
 
-[dramatic] The blast. [tense] By mid-afternoon, everything was ready. A deputy walked the crowd back to the dunes, a quarter of a mile from the whale. That's more than four football fields. Two men unrolled a giant spool of wire across the sand. And at the end of it was a green box with a handle on top, exactly like in the cartoons. Then it got quiet. Just the waves, and the seagulls, waiting for lunch. Seventy-five people, staring at one whale. At a quarter to four, George gave the signal.
+[dramatic] The blast. [tense] By mid-afternoon, everything was ready. A deputy walked the crowd back to the dunes, a quarter of a mile from the whale. That's more than four football fields. Two men unrolled a giant spool of wire across the sand. And at the end of it was a green box with a handle on top, exactly like in the cartoons. The crew waved their hard hats and shouted that everything was clear. Then it got quiet. Just the waves, and the seagulls, waiting for lunch. Seventy-five people, staring at one whale. At a quarter to four, George gave the signal.
 
 [pause] [excited] And it was incredible. A tower of sand and smoke and whale, a hundred feet high. People were cheering. It was all going up, exactly like the plan. [tense] And then, one by one, they stopped cheering. Because the plan said it would fall in the ocean. [deadpan] And a lot of it was not going toward the ocean.
 
-[tense] At first, you could only hear it. Wet, heavy slaps, hitting the sand. Small pieces. Then pieces that were not small. People screamed, and everybody ran. The reporter ran. The cameraman ran. Chunks of whale were flying right over their heads. And then came the rain. A fine, pink, stinking drizzle, coming down on everything. On the hats. On the cameras. On the blanket. [deadpan] Probably in the coffee. [relieved] And now the miracle. Seventy-five people, half a ton of dynamite, a whale falling out of the sky, and nobody was hurt. Not one person. [ominous] But one piece hadn't come down yet.
+[tense] At first, you could only hear it. Wet, heavy slaps, hitting the sand. Small pieces. Then pieces that were not small. People screamed, and everybody ran. The reporter ran. The cameraman ran. Chunks of whale were flying right over their heads. And then came the rain. A fine, pink, stinking drizzle, coming down on everything. On the hats. On the cameras. On the blanket. [deadpan] Probably in the coffee. Even Walter, who had made sure to stand well out of the way, was covered in it. And that smell stayed on people until they washed themselves, their clothes, and their cars. [relieved] But here's the miracle. Seventy-five people, half a ton of dynamite, a whale falling out of the sky, and nobody was hurt. Not one person.
 
-[dramatic] The last piece. [intense] While everyone was running, this one was still flying. Over the beach. Over the dunes. Over everybody's heads. A slab of whale three feet wide, about three hundred pounds. It flew for a quarter of a mile, all the way to a parking lot behind the dunes. And there, it had plenty to choose from. Old pickups. A dump truck. [deadpan] It picked a brand new Oldsmobile. It came down right on the roof. The roof folded in, and the back seats went down to the floor. [amused] The owner had just bought it, from a dealer whose slogan was, "Come to us for a whale of a deal." I promise, I'm not making that up. [pause] His whale of a deal had just been hit by a whale.
+[matter-of-fact] When the smoke cleared, George went to see how it turned out. Where the whale used to be, there was a giant hole in the sand. And next to the hole, there was still a whole lot of whale. And the seagulls? The newspaper had promised them an eight-ton feast. [deadpan] Not one of them showed up. The blast had scared them away, and the pieces were way too big for them anyway. So George told the newspaper how he thought it went. "It went just exactly right." Then the bulldozer came back, pushed the big pieces into the sand, and buried them. [pause] They buried them. That was option one. [ominous] But there was one piece they didn't have to bury. Because it never landed on the beach.
 
-[calm] A worker in a hard hat started shoveling it off. And then the owner came walking over the dune to get his car. [pause] It was Walter. [amazed] The man who had warned them. He'd made sure to stand well out of the way. He just hadn't moved his car. So he stood there, watching a stranger shovel whale off it, and he said, "My insurance company's never going to believe this." [deadpan] And he was right. He picked up the phone, told his insurance agent the truth, and the agent just laughed.
-
-[matter-of-fact] Back on the beach, George went to see how it turned out. Where the whale used to be, there was a giant hole in the sand. And next to the hole, there was still a whole lot of whale. And the seagulls? The entire cleanup crew? Gone. The blast scared them off, and the pieces were too big for them anyway. So George told the newspaper how he thought it went. "It went just exactly right." [deadpan] Except for the hole, he said. The blast had dug down into the sand, instead of throwing the whale out to sea. Then the bulldozer came back, pushed what was left into the ground, and buried it. [pause] They buried it. That was option one.
-
-[amused] Walter and a friend had to rent a car to get home. The friend's wife hosed him down before she'd let him in the house. Walter's Oldsmobile sat under a tarp, because days later, it still stank of whale. But eleven days after the blast, he got a check for the full price of the car. [deadpan] And George Thornton? He got promoted. [warm] And in 2020, when Florence had a new park, people voted on the name. They chose Exploding Whale Memorial Park.
-
-[calm] But my favorite part happened in 1979. Forty-one sperm whales washed up on a beach near Florence. Forty-one. And this time, nobody called for dynamite. They burned them, and they buried them. [deadpan] Because everyone in Oregon already knew how far one whale can go.
+[dramatic] The last piece. [intense] While everyone was running, this one was still flying. Over the beach. Over the dunes. Over everybody's heads. A slab of whale three feet wide, about three hundred pounds. Imagine a big refrigerator falling out of the sky, except the refrigerator is made of whale. It flew for a quarter of a mile, all the way to a parking lot behind the dunes. And there, it had plenty to choose from. It could have hit the road. It could have hit one of the old pickups, or the dump truck. [pause] [deadpan] It picked Walter's car. [intense] It came down right on the roof. The roof folded in, and the back seats went down to the floor. [amazed] The one man who had warned them. The one car he had just bought. And Walter came back over the dune with the keys in his hand, looked at it, and said, "My insurance company's never going to believe this." [calm] But the dealer did promise him a whale of a deal. [deadpan] And that's exactly what he got.
 ```
 
 ---
@@ -207,20 +187,23 @@ But my favorite part happened in 1979. Forty-one sperm whales washed up on a bea
 | Рабочий едет на коробках, зелёная коробка с ручкой, катушка провода, плед, термос, полицейский | сам фильм, 4:00, 3:26, 2:54, 4:32, 4:28, 4:14 |
 | 20 коробок по 50 фунтов; закладывали 1 час 45 минут; женщина просила подождать до понедельника; сигнал дал Торнтон; столб 100 футов; никого не задело; морось и запах; воронка; часть кита полетела в сторону парковки; остатки закопал бульдозер | Register-Guard, репортаж о взрыве, 1970 |
 | ~75 зрителей, четверть мили, 15:45 | репортаж KATU, Wikipedia |
-| Умэнхофер: вице-президент завода угля, приехал на встречу, человек ушёл смотреть на кита; «That's gonna kill someone»; слоган автосалона; задние сиденья вдавило в пол; друга жена поливала из шланга | его интервью, Register-Guard 14.01.2008 |
+| Умэнхофер: вице-президент завода угля, приехал на встречу, человек ушёл смотреть на кита; «That's gonna kill someone»; задние сиденья вдавило в пол | его интервью, Register-Guard 14.01.2008 |
 | 20 палочек вместо 20 коробок; либо намного меньше, либо намного больше | Wikipedia, Offbeat Oregon |
 | «…далеко на дюнах» и «я буду дальше всех» | его рассказ, Our American Stories |
 | Кусок три фута, ~300 фунтов, четверть мили; Oldsmobile 1969 | Register-Guard 23.11.1970, 14.01.2008 |
 | «My insurance company's never going to believe this» | Register-Guard, 1970 |
-| Агент засмеялся; машина воняла под брезентом | Register-Guard 17.11.1970 |
-| Чек на полную цену через 11 дней | Register-Guard 23.11.1970 |
-| «It went just exactly right», кроме воронки; позже повысили | Register-Guard 1970, Wikipedia |
+| «It went just exactly right» | слова Торнтона, Register-Guard 1970 |
+| Кто-то в среду унёс кусок челюсти с зубами, «apparently human» | Register-Guard 12.11.1970 |
+| Чайкам обещали «eight-ton feast» | Register-Guard 11.11.1970 |
+| Запах держался, пока люди не помылись и не постирали вещи и не помыли машины; крупные куски закопал бульдозер | Register-Guard, репортаж о взрыве, 1970 |
+| Уолтера тоже накрыло розовой моросью; рабочие махали касками и кричали, что всё чисто | его рассказ, Our American Stories |
+| Автосалон назывался Dunham Olds, слово whale было в слогане, а не в названии; машину он только что купил | его интервью, Register-Guard 14.01.2008 |
 | Чайки пропали, куски для них слишком большие | репортаж KATU, Washington Times 2026 |
 | Тайвань 2004: кит взорвался сам на грузовике в центре Тайнаня | Wikipedia |
-| 41 кашалот в 1979, сожгли и закопали; парк назвали в 2020 голосованием | Wikipedia, Oregon Daily Emerald |
 
 **Шутка в начале:** «толкаешь» и «привязываешь к пикапу» делает маскот, это не утверждение. По газетам и фильму кита никто не толкал, не тянул и не копал под него: закопать, сжечь, разрезать и отдать на завод только обсуждали. «Отбуксировать в море» встречается лишь у слабых сайтов, в сценарии этого нет.
 
 **Не говорим, потому что источники спорят:** точную модель (88 или 98), сумму чека, «350 миллионов просмотров», куски на 800 футов.
-**Не показываем:** у кита была отпилена нижняя челюсть и красная рана. Рисуем его целым.
+**Не показываем:** красную рану на месте челюсти. Рисуем кита целым, без крови.
 **Неизвестно:** как выглядел Умэнхофер. Человек в очках и светлой кофте у машины (фильм, 9:13) может быть он, но подтверждения нет. Внешность у нас своя.
+**Убрано по просьбе пользователя:** прокат машины, шланг, брезент, чек, смех агента, повышение Торнтона, парк, киты 1979 года.
