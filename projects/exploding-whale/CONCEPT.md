@@ -6,20 +6,22 @@ Rules for every long (user):
 
 ## Agreed
 - Format: a play acted by our characters, one narrator off screen (the user's voice), a few short real quotes, the mascot a few times for a few seconds. Pure animation.
-- Script v2 is in SCRIPT.md (v1 was turned down because of the hook: it gave away the car). Nothing is animated before he approves it.
+- Script v3 is in SCRIPT.md. v1 was turned down: its hook gave away the car. The user: the hook has to be interesting and unpredictable, so that people watch to the end. Nothing is animated before he approves the script.
 
 ## Hook
-- User's idea: they tried to move it by hand, with an excavator, tied to a car, nothing worked, only dynamite was left; everyone thought it would not fly far, and it flew incredibly far.
-- On record nobody tried to push, drag or dig it out; the options were only discussed. So the gags are done by our mascot and the narrator does not claim them as fact ("You tie it to a truck, and you lose the bumper").
-- The car is out of the hook. In the story it first appears as one more joke about the crowd ("a whale of a deal"), not as "remember this".
+- The title and the thumbnail already tell about the whale and the blast, so the hook opens with something new: a man told the truth on the phone and was laughed at. The one question, "what happened to him?", is answered at about 7:20 (the insurance agent laughed).
+- Then the user's beats: nothing moves the whale, only dynamite is left, it goes further than anyone thought. Last line: the caller is the man who had warned them.
+- On record nobody tried to push or drag the whale; our mascot does it as a gag, the narrator does not claim it as fact.
+- The car is mentioned for the first time when it is hit (part 15). No "remember this" before it.
+- Walter is called "the man from the phone call" at 4:10, so the question stays alive in the middle.
 
 ## Thumbnail
-- **Main (the user's third idea):** seen from behind: a man stands next to his car and looks up; over the horizon, above a small town, a gigantic piece of whale comes down like a meteor, it looks like the end of the world. Label WHALE MEAT (not "whales meat").
-  - The car is whole: the picture asks "will it hit?" and does not answer.
+- **Main (the user's third idea):** a man from behind looks up; over the horizon, above a small town, a gigantic piece of whale comes down like a meteor, it looks like the end of the world. Label WHALE MEAT (not "whales meat").
+  - My proposal, not agreed yet: leave the car out of the picture, otherwise it gives the ending away again; the man gets bigger and reads better on a phone.
   - The piece is openly exaggerated, so it can carry the whale's tail: reads as a whale at once.
-  - From behind there is no face: hands on his head give the emotion.
+  - From behind there is no face: hands on his head give the emotion. He is the man from the phone call (cream cardigan).
   - Only the scale and the angle come from the reference video he will send (a game event); nothing of its character.
-- **Test B:** the same man and car, many pieces falling like a meteor shower with smoke trails.
+- **Test B:** the same man, many pieces falling like a meteor shower with smoke trails.
 - Dropped: the crushed car and THE PLAN / THE RESULT, both show the ending.
 - He sends reference thumbnails and the event video first; the thumbnail is drawn after that.
 - No swearing (ads, all ages).
@@ -28,4 +30,4 @@ Rules for every long (user):
 - **They Blew Up a Dead Whale and It Went Too Far** (proposed, he has not objected). Series formula: "[They did X] and It Went Too Far". Spare: Why Nobody Blows Up Dead Whales Anymore.
 
 ## Secret kept until the end
-A piece hits a car, and the car belongs to the man who warned them. Not in the title, thumbnail, hook or chapter names. Fair clue: the cream cardigan sleeve that takes the keys.
+A piece hits a car, and the car belongs to the man who warned them. Not in the title, thumbnail, hook or chapter names, and the car is not mentioned at all before it is hit.

@@ -12,7 +12,7 @@ if __name__ == '__main__':
 
 def md():
     from ru import RU
-    o = ["# They Blew Up a Dead Whale and It Went Too Far: сценарий v2 (2027-01-01)", "",
+    o = ["# They Blew Up a Dead Whale and It Went Too Far: сценарий v3 (2027-01-01)", "",
      f"**{tot} слов, примерно {int(acc//60)}:{int(acc%60):02d}** с паузами (темп измерен по первому видео). Голос один, твой. Текст в кавычках персонаж на экране «говорит» ртом, но читаешь его тоже ты.",
      "", "Шкала в углу вместо вулкана: NORMAL → WEIRD → BAD IDEA → TOO FAR. Титров пять: THE WHALE, THE PLAN, THE WARNING, THE BLAST, THE LAST PIECE.", "", "---", ""]
     for (i, n, w, a), (_, tx, _, _), (v, m) in zip(rows, PARTS, RU):
