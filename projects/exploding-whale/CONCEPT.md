@@ -9,11 +9,11 @@ Rules for every long (user):
 - Script v3 is in SCRIPT.md. v1 was turned down: its hook gave away the car. The user: the hook has to be interesting and unpredictable, so that people watch to the end. Nothing is animated before he approves the script.
 
 ## Hook
-- The title and the thumbnail already tell about the whale and the blast, so the hook opens with something new: a man told the truth on the phone and was laughed at. The one question, "what happened to him?", is answered at about 7:20 (the insurance agent laughed).
+- The title and the thumbnail already tell about the whale and the blast, so the hook opens with something new: a man told the truth on the phone and was laughed at. The one question, "what happened to him?", is answered at about 7:25 (the insurance agent laughed).
 - Then the user's beats: nothing moves the whale, only dynamite is left, it goes further than anyone thought. Last line: the caller is the man who had warned them.
 - On record nobody tried to push or drag the whale; our mascot does it as a gag, the narrator does not claim it as fact.
 - The car is mentioned for the first time when it is hit (part 15). No "remember this" before it.
-- Walter is called "the man from the phone call" at 4:10, so the question stays alive in the middle.
+- Walter is called "the man from the phone call" at 4:05, so the question stays alive in the middle.
 
 ## Thumbnail
 - **Main (the user's third idea):** a man from behind looks up; over the horizon, above a small town, a gigantic piece of whale comes down like a meteor, it looks like the end of the world. Label WHALE MEAT (not "whales meat").
